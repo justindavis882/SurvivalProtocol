@@ -193,6 +193,7 @@
   </div>
 
 <script>
+  
   let audioCtx = null;
   let lastSoundId = '';
 
@@ -324,7 +325,8 @@
 
   // 2. Cloud Google Sheets polling (every 2.5s for multi-device setups)
   setInterval(async () => {
-    const gasUrl = (localStorage.getItem('sp_gas_url') || '').trim();
+    const DEFAULT_GAS_URL = "[https://script.google.com/macros/s/AKfycbwhVhebXoX7aqj__7o17u4BUYBAdCvjxMWx4NpBZuOgkZBkxqmWKC5rEHDmvrPfClC6/exec](https://script.google.com/macros/s/AKfycbwhVhebXoX7aqj__7o17u4BUYBAdCvjxMWx4NpBZuOgkZBkxqmWKC5rEHDmvrPfClC6/exec)";
+    const gasUrl = (localStorage.getItem('sp_gas_url') || 'DEFAULT_GAS_URL').trim();
     if (!gasUrl) {
       const local = localStorage.getItem('sp_live_state');
       if (local) applyState(JSON.parse(local));

@@ -183,7 +183,9 @@
 </div>
 
 <script>
+  const DEFAULT_GAS_URL = "[https://script.google.com/macros/s/AKfycbwhVhebXoX7aqj__7o17u4BUYBAdCvjxMWx4NpBZuOgkZBkxqmWKC5rEHDmvrPfClC6/exec](https://script.google.com/macros/s/AKfycbwhVhebXoX7aqj__7o17u4BUYBAdCvjxMWx4NpBZuOgkZBkxqmWKC5rEHDmvrPfClC6/exec)";
   const bc = new BroadcastChannel('survival_protocol_live');
+  
   let state = {
     decibel: 0,
     watchHour: '08:00 // DAY 1',
@@ -305,7 +307,7 @@
     localStorage.setItem('sp_live_state', JSON.stringify(payload));
 
     // 2. Cloud sync to Google Sheets via Apps Script
-    const gasUrl = (localStorage.getItem('sp_gas_url') || '').trim();
+    const gasUrl = (localStorage.getItem('sp_gas_url') || 'DEFAULT_GAS_URL').trim();
     const statusEl = document.getElementById('syncStatus');
     if (!gasUrl) {
       statusEl.textContent = 'LOCAL SYNC ONLY';

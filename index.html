@@ -163,13 +163,6 @@
     </div>
   </header>
 
-  <div class="api-bar">
-    <span><strong>APPS SCRIPT ENDPOINT:</strong></span>
-    <input type="text" id="gasUrl" placeholder="Paste Google Apps Script Web App /exec URL here...">
-    <button class="btn" onclick="saveGasUrl()">SAVE LINK</button>
-    <span id="linkStatus" style="color:var(--success);"></span>
-  </div>
-
   <div class="grid-2">
     <!-- LEFT: SYSTEM FILES & PRINT ENGINE -->
     <div>
@@ -316,12 +309,11 @@
 </div>
 
 <script>
-  const DEFAULT_GAS_URL = ""; // Optional: hardcode your deployed Apps Script /exec URL here
+  const DEFAULT_GAS_URL = "const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwhVhebXoX7aqj__7o17u4BUYBAdCvjxMWx4NpBZuOgkZBkxqmWKC5rEHDmvrPfClC6/exec'";
 
   window.addEventListener('DOMContentLoaded', () => {
     const saved = localStorage.getItem('sp_gas_url') || DEFAULT_GAS_URL;
     if (saved) {
-      document.getElementById('gasUrl').value = saved;
       document.getElementById('linkStatus').textContent = 'LINKED';
     }
   });
@@ -344,7 +336,7 @@
 
   async function submitIntake(e) {
     e.preventDefault();
-    const gasUrl = (document.getElementById('gasUrl').value || localStorage.getItem('sp_gas_url') || DEFAULT_GAS_URL).trim();
+    const gasUrl = (localStorage.getItem('sp_gas_url') || DEFAULT_GAS_URL).trim();
     const statusEl = document.getElementById('formStatus');
 
     const formPayload = {
