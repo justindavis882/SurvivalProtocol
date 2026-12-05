@@ -71,28 +71,6 @@
   .btn.success { border-color: var(--success); color: #a7f3d0; }
   .btn.success:hover { background: var(--success); color: #05001F; }
 
-  .api-bar {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    padding: 10px 14px;
-    margin-bottom: 20px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-    font-size: 11px;
-  }
-  .api-bar input {
-    flex: 1;
-    min-width: 260px;
-    background: #030014;
-    border: 1px solid var(--border);
-    color: var(--accent-bright);
-    padding: 6px 10px;
-    font-family: inherit;
-    font-size: 11px;
-  }
-
   .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; }
   @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
 
@@ -153,7 +131,7 @@
 <div class="container">
   <header>
     <div>
-      <div class="kicker">TWO PART TRADING // HIGH-TENSION 2D6 ENGINE</div>
+      <div class="kicker">OLLYISAFISH CREW // HIGH-TENSION 2D6 ENGINE</div>
       <h1>SYS. SURVIVAL PROTOCOL</h1>
       <div class="subtitle">DIGITAL COMMAND HUB, PRINT ENGINE & LIVE TABLE SYNC</div>
     </div>
@@ -169,7 +147,7 @@
       <div class="card">
         <h2>01 // MASTER ARCHIVE & PRINT ENGINE</h2>
         <p style="font-size:11.5px; color:var(--muted); margin-bottom:12px;">
-          Open any manual to read or hit <strong>PRINT PACKET</strong> to trigger clean US Letter print formatting for your table.
+          Open any manual to read or hit <strong>PRINT</strong> to trigger clean US Letter print formatting for your table.
         </p>
 
         <div class="file-item">
@@ -252,7 +230,7 @@
       <div class="card">
         <h2>02 // PLAYTEST INTAKE & MEDIA REQUESTS</h2>
         <p style="font-size:11.5px; color:var(--muted); margin-bottom:12px;">
-          Join a local South Jersey playtest table or request a creator/press review copy from <strong>Two Part Trading</strong>.
+          Join a local South Jersey playtest table or request a creator/press review copy from the <strong>OllyIsAFish</strong> crew.
         </p>
 
         <form id="intakeForm" onsubmit="submitIntake(event)">
@@ -304,25 +282,15 @@
   </div>
 
   <footer>
-    SYS. SURVIVAL PROTOCOL // PUBLISHED BY TWO PART TRADING // STAY ALIVE
+    SYS. SURVIVAL PROTOCOL // OLLYISAFISH CREW (FORMERLY TWO PART TRADING) // STAY ALIVE
   </footer>
 </div>
 
 <script>
-  const DEFAULT_GAS_URL = "const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwhVhebXoX7aqj__7o17u4BUYBAdCvjxMWx4NpBZuOgkZBkxqmWKC5rEHDmvrPfClC6/exec'";
+  const GAS_URL = "https://script.google.com/macros/s/AKfycbwhVhebXoX7aqj__7o17u4BUYBAdCvjxMWx4NpBZuOgkZBkxqmWKC5rEHDmvrPfClC6/exec";
 
-  window.addEventListener('DOMContentLoaded', () => {
-    const saved = localStorage.getItem('sp_gas_url') || DEFAULT_GAS_URL;
-    if (saved) {
-      document.getElementById('linkStatus').textContent = 'LINKED';
-    }
-  });
-
-  function saveGasUrl() {
-    const val = document.getElementById('gasUrl').value.trim();
-    localStorage.setItem('sp_gas_url', val);
-    document.getElementById('linkStatus').textContent = val ? 'SAVED ✓' : 'CLEARED';
-  }
+  // Keep sp_gas_url populated so overseer.html and monitor.html share the exact same endpoint
+  localStorage.setItem('sp_gas_url', GAS_URL);
 
   function printDoc(url) {
     const win = window.open(url, '_blank');
@@ -336,7 +304,6 @@
 
   async function submitIntake(e) {
     e.preventDefault();
-    const gasUrl = (localStorage.getItem('sp_gas_url') || DEFAULT_GAS_URL).trim();
     const statusEl = document.getElementById('formStatus');
 
     const formPayload = {
@@ -348,24 +315,18 @@
       notes: document.getElementById('reqNotes').value
     };
 
-    if (!gasUrl) {
-      statusEl.style.color = '#ef4444';
-      statusEl.textContent = 'ERROR: Paste your Google Apps Script Web App URL in the top bar first.';
-      return;
-    }
-
     statusEl.style.color = '#60a5fa';
     statusEl.textContent = 'TRANSMITTING PACKET...';
 
     try {
-      await fetch(gasUrl, {
+      await fetch(GAS_URL, {
         method: 'POST',
         mode: 'no-cors',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'submitIntake', form: formPayload })
       });
       statusEl.style.color = '#10b981';
-      statusEl.textContent = 'TRANSMISSION RECEIVED // LOGGED TO GOOGLE SHEETS.';
+      statusEl.textContent = 'TRANSMISSION RECEIVED // LOGGED TO OVERSEER HQ.';
       document.getElementById('intakeForm').reset();
     } catch (err) {
       statusEl.style.color = '#ef4444';
