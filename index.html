@@ -289,13 +289,12 @@
 <script>
   const GAS_URL = "https://script.google.com/macros/s/AKfycbwhVhebXoX7aqj__7o17u4BUYBAdCvjxMWx4NpBZuOgkZBkxqmWKC5rEHDmvrPfClC6/exec";
 
-  // Keep sp_gas_url populated so overseer.html and monitor.html share the exact same endpoint
-  localStorage.setItem('sp_gas_url', GAS_URL);
+  localStorage.setItem("sp_gas_url", GAS_URL);
 
   function printDoc(url) {
-    const win = window.open(url, '_blank');
+    const win = window.open(url, "_blank");
     if (win) {
-      win.addEventListener('load', () => {
+      win.addEventListener("load", () => {
         win.focus();
         win.print();
       });
@@ -304,33 +303,33 @@
 
   async function submitIntake(e) {
     e.preventDefault();
-    const statusEl = document.getElementById('formStatus');
+    const statusEl = document.getElementById("formStatus");
 
     const formPayload = {
-      type: document.getElementById('reqType').value,
-      name: document.getElementById('reqName').value,
-      contact: document.getElementById('reqContact').value,
-      location: document.getElementById('reqLocation').value,
-      experience: document.getElementById('reqExp').value,
-      notes: document.getElementById('reqNotes').value
+      type: document.getElementById("reqType").value,
+      name: document.getElementById("reqName").value,
+      contact: document.getElementById("reqContact").value,
+      location: document.getElementById("reqLocation").value,
+      experience: document.getElementById("reqExp").value,
+      notes: document.getElementById("reqNotes").value
     };
 
-    statusEl.style.color = '#60a5fa';
-    statusEl.textContent = 'TRANSMITTING PACKET...';
+    statusEl.style.color = "#60a5fa";
+    statusEl.textContent = "TRANSMITTING PACKET...";
 
     try {
       await fetch(GAS_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'submitIntake', form: formPayload })
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "submitIntake", form: formPayload })
       });
-      statusEl.style.color = '#10b981';
-      statusEl.textContent = 'TRANSMISSION RECEIVED // LOGGED TO OVERSEER HQ.';
-      document.getElementById('intakeForm').reset();
+      statusEl.style.color = "#10b981";
+      statusEl.textContent = "TRANSMISSION RECEIVED // LOGGED TO OVERSEER HQ.";
+      document.getElementById("intakeForm").reset();
     } catch (err) {
-      statusEl.style.color = '#ef4444';
-      statusEl.textContent = 'TRANSMISSION FAILED: ' + err.message;
+      statusEl.style.color = "#ef4444";
+      statusEl.textContent = "TRANSMISSION FAILED: " + err.message;
     }
   }
 </script>
