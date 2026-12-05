@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Survival Protocol // Beyond Dossier 00 (Complete Booklet)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&display=swap');
+
+  :root {
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #0f172a;
+    --paper: #ffffff;
+    --tint: #f1f5f9;
+    --blueprint: #0b3b8c;
+    --blueprint-light: #e0ebff;
+    --hazard: #7f1d1d;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: #1e293b;
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    color: var(--ink);
+    line-height: 1.38;
+    padding: 20px 0;
+  }
+
+  .page {
+    width: 8.5in;
+    height: 11in;
+    background: var(--paper);
+    margin: 0 auto 24px auto;
+    padding: 0.5in;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow: hidden;
+  }
+
+  /* Header & Footer Chrome */
+  .sys-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 3px solid var(--line);
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+  }
+
+  .sys-header .kicker {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .sys-header h1 {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+
+  .page-badge {
+    background: var(--ink);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    letter-spacing: 1px;
+  }
+
+  .sys-footer {
+    border-top: 2px solid var(--line);
+    padding-top: 5px;
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Cover Page Styling */
+  .cover-page {
+    background: #0a0f1c;
+    color: #f8fafc;
+    border: 10px solid #0a0f1c;
+    padding: 0.55in;
+  }
+
+  .cover-border {
+    border: 2px solid #334155;
+    height: 100%;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .cover-top-bar {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #94a3b8;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 10px;
+  }
+
+  .cover-title-block {
+    margin: 24px 0;
+  }
+
+  .cover-sub {
+    color: #60a5fa;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    margin-bottom: 8px;
+  }
+
+  .cover-title {
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    color: #ffffff;
+  }
+
+  .cover-desc {
+    font-size: 11.5px;
+    color: #cbd5e1;
+    max-width: 92%;
+    line-height: 1.55;
+    border-left: 3px solid #60a5fa;
+    padding-left: 14px;
+  }
+
+  .kit-manifest {
+    background: #111827;
+    border: 1.5px solid #475569;
+    padding: 16px;
+  }
+
+  .kit-manifest h2 {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #60a5fa;
+    margin-bottom: 8px;
+    border-bottom: 1px dashed #334155;
+    padding-bottom: 4px;
+  }
+
+  .manifest-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 18px;
+    font-size: 10px;
+    color: #e2e8f0;
+  }
+
+  .manifest-grid div::before {
+    content: "[✓] ";
+    color: #38bdf8;
+    font-weight: 800;
+  }
+
+  .dice-note {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid #1e293b;
+    font-size: 9.5px;
+    color: #94a3b8;
+  }
+
+  .cover-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 1px solid #334155;
+    padding-top: 12px;
+    font-size: 10px;
+    color: #94a3b8;
+  }
+
+  .publisher-stamp {
+    border: 2px solid #f8fafc;
+    padding: 6px 12px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 1px;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  /* Content Blocks */
+  .section-bar {
+    background: var(--ink);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 4px 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+  }
+
+  .section-bar.blue {
+    background: var(--blueprint);
+  }
+
+  .section-bar.red {
+    background: var(--hazard);
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  p {
+    font-size: 9.6px;
+    margin-bottom: 7px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9px;
+    margin-bottom: 9px;
+  }
+
+  th {
+    background: var(--ink);
+    color: #fff;
+    text-align: left;
+    padding: 4px 6px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+
+  td {
+    border: 1px solid var(--line);
+    padding: 4px 6px;
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td {
+    background: var(--tint);
+  }
+
+  .roll-col {
+    width: 42px;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .callout-box {
+    border: 2px solid var(--line);
+    background: var(--tint);
+    padding: 8px 10px;
+    margin-bottom: 10px;
+  }
+
+  .callout-box.blueprint {
+    border-color: var(--blueprint);
+    background: var(--blueprint-light);
+  }
+
+  .callout-title {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .callout-box.blueprint .callout-title {
+    color: var(--blueprint);
+  }
+
+  .act-card {
+    border: 1.5px solid var(--line);
+    padding: 7px 9px;
+    margin-bottom: 7px;
+    background: #fff;
+  }
+
+  .act-card strong {
+    text-transform: uppercase;
+    font-size: 9.8px;
+  }
+
+  .clock-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--line);
+    background: var(--tint);
+    padding: 5px 8px;
+    margin-bottom: 6px;
+    font-size: 9px;
+  }
+
+  .pips {
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .formula-box {
+    border: 2px solid var(--line);
+    background: var(--tint);
+    padding: 7px 9px;
+    margin-bottom: 8px;
+    font-size: 9.2px;
+  }
+
+  /* 15x13 Municipal Grid */
+  .grid-wrapper {
+    border: 2.5px solid var(--line);
+    padding: 6px;
+    background: #fff;
+    margin-bottom: 8px;
+  }
+
+  .hex-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+  }
+
+  .hex-table th {
+    background: var(--ink);
+    color: #fff;
+    font-size: 8.5px;
+    text-align: center;
+    padding: 2px 0;
+    width: 6.25%;
+  }
+
+  .hex-table td.row-label {
+    background: var(--ink);
+    color: #fff;
+    font-size: 8.5px;
+    font-weight: 800;
+    text-align: center;
+    padding: 0;
+    width: 6.25%;
+  }
+
+  .hex-table td.cell {
+    background: #fff !important;
+    border: 1px solid #64748b;
+    height: 24px;
+    padding: 0;
+  }
+
+  .legend-strip {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5px;
+    font-weight: 700;
+    padding-top: 5px;
+    color: var(--muted);
+  }
+
+  /* Page 06 Blank Cards */
+  .cut-note {
+    font-size: 8.8px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 8px;
+    letter-spacing: 0.6px;
+  }
+
+  .blank-card {
+    border: 2px dashed #475569;
+    margin-bottom: 10px;
+    display: grid;
+    grid-template-columns: 36% 64%;
+    min-height: 2.75in;
+  }
+
+  .blank-card.recipe-card {
+    border-style: solid;
+    border-color: var(--blueprint);
+  }
+
+  .blank-card.asset-card {
+    border-style: solid;
+    border-color: var(--ink);
+  }
+
+  .blank-card.threat-card {
+    border-style: solid;
+    border-color: var(--hazard);
+  }
+
+  .card-art-slot {
+    border-right: 1.5px solid #94a3b8;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #f8fafc;
+    font-size: 8.2px;
+    color: var(--muted);
+  }
+
+  .card-art-box {
+    border: 1.5px dashed #94a3b8;
+    flex: 1;
+    margin: 5px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6px;
+    font-size: 8px;
+  }
+
+  .card-body-slot {
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 8.8px;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1.5px solid var(--line);
+    padding-bottom: 3px;
+    margin-bottom: 5px;
+    font-weight: 800;
+    font-size: 9px;
+  }
+
+  .fill-line {
+    border-bottom: 1px dotted #64748b;
+    padding: 3px 0;
+    margin-bottom: 4px;
+    font-size: 8.5px;
+    color: #334155;
+  }
+
+  .card-foot {
+    border-top: 1px solid #cbd5e1;
+    padding-top: 3px;
+    font-size: 7.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* Back Cover: Edge Gridlines Only, No Text or Markings */
+  .back-cover {
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(to right, rgba(15, 23, 42, 0.14) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.14) 1px, transparent 1px);
+    background-size: 0.5in 0.5in;
+    padding: 0.35in;
+  }
+
+  .back-edge-frame {
+    width: 100%;
+    height: 100%;
+    border: 1.5px solid rgba(15, 23, 42, 0.35);
+    position: relative;
+  }
+
+  .back-edge-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0.15in;
+    border: 1px dashed rgba(15, 23, 42, 0.25);
+    pointer-events: none;
+  }
+
+  @media print {
+    body {
+      background: none;
+      padding: 0;
+    }
+    .page {
+      margin: 0;
+      box-shadow: none;
+      page-break-after: always;
+    }
+    .page:last-child {
+      page-break-after: auto;
+    }
+    @page {
+      size: letter portrait;
+      margin: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- COVER PAGE -->
+  <div class="page cover-page">
+    <div class="cover-border">
+      <div class="cover-top-bar">
+        <span>SYS. SURVIVAL PROTOCOL // SANDBOX ENGINE</span>
+        <span>CLASSIFICATION: OVERSEER_B</span>
+      </div>
+
+      <div class="cover-title-block">
+        <div class="cover-sub">OVERSEER EXPANSION MANUAL</div>
+        <div class="cover-title">BEYOND<br>DOSSIER 00</div>
+        <div class="cover-desc">
+          THE TUTORIAL IS OVER. MERIDIAN CITY WAS ONLY THE FLASHPOINT.<br><br>
+          This manual equips the Overseer with procedural worldbuilding tables, custom mission frameworks, faction clocks, and blank municipal grids to build endless original Quarantine Zones from scratch.
+        </div>
+      </div>
+
+      <div class="kit-manifest">
+        <h2>STANDARD BOXED KIT // INVENTORY MANIFEST</h2>
+        <div class="manifest-grid">
+          <div>1x SYS. Core Compendium</div>
+          <div>1x Dossier 00: End of the Line</div>
+          <div>3x Player's Handbook & Field Journal</div>
+          <div>1x Beyond Dossier 00 (This Manual)</div>
+          <div>1x Blueprint & Asset Deck (41 Cards)</div>
+          <div>4x Sets of 3d6 (12 Tactical Dice)</div>
+        </div>
+        <div class="dice-note">
+          <strong>SESSION ZERO SETUP:</strong> Distribute 1 Player's Handbook, 1 Starter Blueprint Card (STR-01 to STR-04), and 3d6 to each Survivor. The Overseer retains the Core Compendium, Dossier manuals, remaining Blueprint Cards, and 3d6 for Horde & Threat checks.
+        </div>
+      </div>
+
+      <div class="cover-bottom">
+        <div>
+          <strong>PLAYERS:</strong> 2–4 (1 OVERSEER + UP TO 3 SURVIVORS)<br>
+          <strong>SYSTEM:</strong> HIGH-TENSION 2D6 ENGINE // REV 1.0
+        </div>
+        <div class="publisher-stamp">
+          TWO PART<br>TRADING
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 01: WORLD & REGION ARCHITECT -->
+  <div class="page">
+    <div>
+      <div class="sys-header">
+        <div>
+          <div class="kicker">SECTION ONE // SANDBOX WORLDBUILDING</div>
+          <h1>01. WORLD & REGION ARCHITECT</h1>
+        </div>
+        <div class="page-badge">PAGE 01</div>
+      </div>
+
+      <p>Whether continuing after <em>Act IV: The Pharmacy Siege</em> or launching a brand-new campaign set in your own hometown, follow these three steps to establish your Quarantine Zone before Session 1.</p>
+
+      <div class="section-bar">STEP 1 // OUTBREAK TIMELINE & SCARCITY (ROLL 1D6)</div>
+      <table>
+        <thead>
+          <tr>
+            <th class="roll-col">1D6</th>
+            <th style="width: 24%;">WORLD STATE</th>
+            <th>ENVIRONMENTAL & SCAVENGING MODIFIER</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="roll-col">1–2</td>
+            <td><strong>Day Zero Flashpoint</strong></td>
+            <td>Grid power flickers; running water still works for 48 hours. Scavenging TNs are standard (TN 9), but panicked human crowds trigger +1 Decibel tick per hex traveled.</td>
+          </tr>
+          <tr>
+            <td class="roll-col">3–4</td>
+            <td><strong>Month 2: Dead Zone</strong></td>
+            <td><em>Default Sandbox.</em> Cities are quiet, looted, and rotting. Standard rules apply; fresh food is gone (all <code>[FOOD]</code> tags require cooking or purification).</td>
+          </tr>
+          <tr>
+            <td class="roll-col">5–6</td>
+            <td><strong>Year 1: Overgrown</strong></td>
+            <td>Infrastructure has collapsed. Roads are choked with wrecks (Vehicles burn double Fuel). Increase all Scavenging TNs by +1, but Nature/Foraging checks gain Advantage.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="two-col">
+        <div>
+          <div class="section-bar">STEP 2 // REGIONAL BIOME (ROLL 1D6)</div>
+          <table>
+            <thead>
+              <tr>
+                <th class="roll-col">1D6</th>
+                <th>REGION & TACTICAL RULE</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="roll-col">1–2</td>
+                <td><strong>Dense Urban Core:</strong> Multi-story buildings grant high ground (+1 to ranged hits), but alleys are permanent <em>Choke Points</em>.</td>
+              </tr>
+              <tr>
+                <td class="roll-col">3–4</td>
+                <td><strong>Suburban Sprawl:</strong> Easy to find <code>[FOOD]</code> and <code>[AUTO]</code> tags, but low fences make Safehouse defense harder (-10% starting Integrity).</td>
+              </tr>
+              <tr>
+                <td class="roll-col">5</td>
+                <td><strong>Rural Farmland:</strong> Open sightlines prevent Stalker ambushes, but hexes are huge (double Stamina cost when traveling on foot).</td>
+              </tr>
+              <tr>
+                <td class="roll-col">6</td>
+                <td><strong>Coastal / Industrial Port:</strong> Heavy fog imposes Disadvantage on Far ranged shots; shipping containers yield high-tier <code>[HARDWARE]</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <div class="section-bar">STEP 3 // SEEDING THE MAP</div>
+          <p>Before players explore the 15×13 Municipal Grid on Page 02, secretly mark the following key coordinates on your Overseer map:</p>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 34%;">MARKER</th>
+                <th>PLACEMENT RULE</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>[H] Starting Haven</strong></td>
+                <td>Place on an outer edge (e.g., A-1 or O-13) at 40%–60% Integrity.</td>
+              </tr>
+              <tr>
+                <td><strong>[!] 3 Major Landmarks</strong></td>
+                <td>Hospital (<code>[MEDICAL]</code>), Precinct (<code>[WEAPONS]</code>), Depot (<code>[AUTO]</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>[F] 2 Rival Factions</strong></td>
+                <td>Place 5+ hexes apart so players sit in the contested buffer zone.</td>
+              </tr>
+              <tr>
+                <td><strong>[☣] Ground Zero</strong></td>
+                <td>1 permanent <strong>Overrun</strong> hex holding a high-tier Blueprint Card.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="callout-box blueprint">
+        <div class="callout-title">OVERSEER ERRATA // BLUEPRINT & ASSET CARD CONVERSION KEY</div>
+        <p style="margin-bottom:0;">Some Schematic Cards use extended tactical shorthand. Use these instant conversions so every card in the 41-card deck runs seamlessly with the 2d6 Core Compendium:</p>
+        <p style="margin:4px 0 0 0;">
+          • <strong>Agility / Dexterity Save:</strong> Roll <code>2d6 + Brains</code> (or Stamina) vs. TN 9.  | 
+          • <strong>Constitution Save:</strong> Roll <code>2d6 + Strength</code> vs. TN 9.<br>
+          • <strong>+X Armor Class (AC):</strong> Reduces incoming physical damage by X (minimum 1 damage on a hit unless stated otherwise).<br>
+          • <strong>Sanity / Morale / Fear Effects:</strong> Recovering Morale clears 1 Condition Critical box or grants +1 on the next roll.
+        </p>
+      </div>
+    </div>
+
+    <div class="sys-footer">
+      <span>SYS. SURVIVAL PROTOCOL // BEYOND DOSSIER 00</span>
+      <span>TWO PART TRADING // OVERSEER EYES ONLY</span>
+    </div>
+  </div>
+
+  <!-- PAGE 02: BLANK MUNICIPAL GRID & SECTOR GENERATOR -->
+  <div class="page">
+    <div>
+      <div class="sys-header">
+        <div>
+          <div class="kicker">OVERSEER ASSETS // CUSTOM REGION CARTOGRAPHY</div>
+          <h1>02. MASTER MUNICIPAL GRID</h1>
+        </div>
+        <div class="page-badge">PAGE 02</div>
+      </div>
+
+      <div class="grid-wrapper">
+        <table class="hex-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>A</th><th>B</th><th>C</th><th>D</th><th>E</th>
+              <th>F</th><th>G</th><th>H</th><th>I</th><th>J</th>
+              <th>K</th><th>L</th><th>M</th><th>N</th><th>O</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="row-label">1</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+            <tr><td class="row-label">2</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+            <tr><td class="row-label">3</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+            <tr><td class="row-label">4</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+            <tr><td class="row-label">5</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+            <tr><td class="row-label">6</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+            <tr><td class="row-label">7</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+            <tr><td class="row-label">8</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+            <tr><td class="row-label">9</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+            <tr><td class="row-label">10</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+            <tr><td class="row-label">11</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+            <tr><td class="row-label">12</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+            <tr><td class="row-label">13</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+          </tbody>
+        </table>
+        <div class="legend-strip">
+          <span>REGION NAME: ___________________________</span>
+          <span>[H] HAVEN   [F] FACTION   [!] CACHE   [☣] OVERRUN</span>
+        </div>
+      </div>
+
+      <div class="section-bar">INSTANT SECTOR GENERATOR (ROLL 2D6 UPON ENTERING UNCHARTED HEX)</div>
+      <table>
+        <thead>
+          <tr>
+            <th class="roll-col">2D6</th>
+            <th style="width: 26%;">SECTOR LANDMARK</th>
+            <th style="width: 22%;">PRIMARY TAG</th>
+            <th>TACTICAL TRAIT & THREAT</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="roll-col">2</td>
+            <td><strong>Collapsed Overpass</strong></td>
+            <td><code>[AUTO]</code> / <code>[HARDWARE]</code></td>
+            <td><strong>Choke Point:</strong> Vehicles cannot pass. 1d4 Walkers + 1 Stalker perched on girders.</td>
+          </tr>
+          <tr>
+            <td class="roll-col">3–4</td>
+            <td><strong>Industrial Yard / Garage</strong></td>
+            <td><code>[HARDWARE]</code> / <code>[AUTO]</code></td>
+            <td><strong>Structural Instability:</strong> High chance of finding intact vehicle parts or a fuel drum.</td>
+          </tr>
+          <tr>
+            <td class="roll-col">5–6</td>
+            <td><strong>Strip Mall / Retail Row</strong></td>
+            <td><code>[FOOD]</code> / <code>[SCRAP]</code></td>
+            <td><strong>Broken Glass Fields:</strong> Failed Stealth adds +2 Decibel ticks. 1d6 Walkers inside.</td>
+          </tr>
+          <tr>
+            <td class="roll-col">7</td>
+            <td><strong>Residential Cul-de-sac</strong></td>
+            <td><code>[FOOD]</code> / <code>[MEDICAL]</code></td>
+            <td><strong>Safehouse Candidate:</strong> Starts at 45% Integrity once cleared of 1d4 Walkers.</td>
+          </tr>
+          <tr>
+            <td class="roll-col">8–9</td>
+            <td><strong>Urgent Care / Pharmacy</strong></td>
+            <td><code>[MEDICAL]</code></td>
+            <td><strong>Alarmed Doors:</strong> Forcing entry without Brains (TN 9) adds +3 Decibel ticks.</td>
+          </tr>
+          <tr>
+            <td class="roll-col">10–11</td>
+            <td><strong>Police / Fire Substation</strong></td>
+            <td><code>[WEAPONS & AMMO]</code></td>
+            <td><strong>Armored Threat:</strong> 1d4 Walkers + 1 Screamer in parking bay. Locked gun locker (TN 11).</td>
+          </tr>
+          <tr>
+            <td class="roll-col">12</td>
+            <td><strong>Military Relief Convoy</strong></td>
+            <td><code>[ANY 2 TAGS]</code> + Card</td>
+            <td><strong>High-Value Cache:</strong> Draw 1 random Blueprint Card from the deck. Guarded by 1 Gronk.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sys-footer">
+      <span>DO NOT SHOW THIS MAP TO SURVIVORS // USE PLAYER'S HANDBOOK PAGE 08</span>
+      <span>PAGE 02</span>
+    </div>
+  </div>
+
+  <!-- PAGE 03: CUSTOM 3-ACT MISSION BUILDER -->
+  <div class="page">
+    <div>
+      <div class="sys-header">
+        <div>
+          <div class="kicker">SECTION TWO // SESSION & CAMPAIGN DESIGN</div>
+          <h1>03. CUSTOM MISSION BUILDER</h1>
+        </div>
+        <div class="page-badge">PAGE 03</div>
+      </div>
+
+      <p>Use this 3-Act structure to prep a 3-to-5-hour session in under 15 minutes. Keep scenes tight, force trade-offs between noise and time, and tie every objective to a tangible physical reward or Safehouse upgrade.</p>
+
+      <div class="section-bar">STEP 1 // SESSION HOOK GENERATOR (ROLL 1D6)</div>
+      <table>
+        <thead>
+          <tr>
+            <th class="roll-col">1D6</th>
+            <th style="width: 26%;">INCITING HOOK</th>
+            <th>CORE OBJECTIVE & STAKES</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="roll-col">1</td>
+            <td><strong>The Distorted Broadcast</strong></td>
+            <td>A shortwave radio or handheld scanner picks up a coordinate beacon. Survivors must reach the tower before a rival scavenger crew loots the cache.</td>
+          </tr>
+          <tr>
+            <td class="roll-col">2</td>
+            <td><strong>Wall Breached</strong></td>
+            <td>Haven Fortification drops below 50% or a Sector turns <em>Overrun</em>. Players must gather <code>[HARDWARE]</code> and <code>[AUTO]</code> tags to reinforce before nightfall.</td>
+          </tr>
+          <tr>
+            <td class="roll-col">3</td>
+            <td><strong>Medical Run</strong></td>
+            <td>A Survivor or NPC contracts Infection or enters Condition Critical. Players must raid a clinic or pharmacy for suppressants/trauma gear before dawn ticks.</td>
+          </tr>
+          <tr>
+            <td class="roll-col">4</td>
+            <td><strong>The Asset Lead</strong></td>
+            <td>Intel points to an intact vehicle or heavy gear piece (such as a <code>VEH-01</code> truck or high-tier Blueprint Card) stalled in a hazardous zone.</td>
+          </tr>
+          <tr>
+            <td class="roll-col">5</td>
+            <td><strong>Hostage / Escort</strong></td>
+            <td>A stranded NPC knows a safe route or holds a keycode, but has low Stamina or a secret complication—forcing slow movement and strict noise discipline.</td>
+          </tr>
+          <tr>
+            <td class="roll-col">6</td>
+            <td><strong>Contested Trade</strong></td>
+            <td>A neutral faction demands a high-value tag delivery in exchange for ammo, fuel, or safe passage through a locked highway checkpoint.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="section-bar">STEP 2 // THE THREE-ACT SESSION ARC</div>
+      <div class="act-card">
+        <strong>ACT I: THE APPROACH (30–45 MINS) —</strong> Establish the Sector Trait and environmental modifier. Give players a clear choice of entry (quiet stealth, forced entry, or vehicle push) with immediate Decibel or Stamina costs.
+      </div>
+      <div class="act-card">
+        <strong>ACT II: THE OBJECTIVE & COMPLICATION (1.5–2.5 HRS) —</strong> Players search rooms for Item Tags, solve a TN 9–11 obstacle, or negotiate with NPCs. Trigger a mid-session twist when the Decibel Gauge pegs out or a complication activates.
+      </div>
+      <div class="act-card">
+        <strong>ACT III: THE EXTRACTION & SPOILS (45–60 MINS) —</strong> Getting out is harder than getting in. Combine a Horde pursuit or timed hazard with concrete rewards: 50–100 XP per session, rolled Drop Table loot, 1–2 Blueprint Cards, or Haven upgrades.
+      </div>
+
+      <div class="section-bar">STEP 3 // THREAT PACING & BOSS SCRIPTING</div>
+      <p style="margin-bottom:4px;"><strong>Keep Horde encounters tense without turning fights into slow dice slogs:</strong></p>
+      <p style="margin-bottom:4px;">• <strong>Standard Attrition:</strong> Use Walkers to grapple (3+ Walkers = automatic Grapple; TN 9 Strength to break free) and burn player Actions so Runners or Spitters can punish exposed positions.</p>
+      <p style="margin-bottom:0;">• <strong>Special Variants:</strong> Pair a <em>Screamer</em> with cover/obstacles so players must spend Actions closing distance before it shrieks (+3 Decibel ticks). Only deploy a <em>Gronk</em> (8 HP, 3 Damage, 10% structural damage/hit) when players have heavy weapons, explosives, or an escape route.</p>
+    </div>
+
+    <div class="sys-footer">
+      <span>SYS. SURVIVAL PROTOCOL // BEYOND DOSSIER 00</span>
+      <span>PAGE 03</span>
+    </div>
+  </div>
+
+  <!-- PAGE 04: FACTION CLOCKS & BLUEPRINT SEEDING -->
+  <div class="page">
+    <div>
+      <div class="sys-header">
+        <div>
+          <div class="kicker">SECTION THREE // LONG-TERM CAMPAIGN DYNAMICS</div>
+          <h1>04. FACTIONS & BLUEPRINT SEEDING</h1>
+        </div>
+        <div class="page-badge">PAGE 04</div>
+      </div>
+
+      <p>Between sessions, rival groups act on their own agendas. Track each major enclave in your campaign using a 4-segment <strong>Faction Clock</strong>. Whenever a full in-game week passes, advance active faction clocks by 1 segment (or 2 if players directly interfered with them).</p>
+
+      <div class="section-bar">RIVAL FACTION ARCHETYPES (ROLL 1D6 PER ENCLAVE)</div>
+      <table>
+        <thead>
+          <tr>
+            <th class="roll-col">1D6</th>
+            <th style="width: 25%;">ARCHETYPE</th>
+            <th style="width: 25%;">PRIMARY RESOURCE</th>
+            <th>WHEN CLOCK FILLS (4/4)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="roll-col">1</td>
+            <td><strong>The Quartermasters</strong></td>
+            <td><code>[WEAPONS & AMMO]</code></td>
+            <td>They tax nearby sectors; travel through their hexes costs +1 Ammo or triggers a toll ambush.</td>
+          </tr>
+          <tr>
+            <td class="roll-col">2</td>
+            <td><strong>Quarantine Remnant</strong></td>
+            <td><code>[MEDICAL]</code> & Fuel</td>
+            <td>Martial law checkpoints tighten; contraband gear or unlicensed survivors are seized on sight.</td>
+          </tr>
+          <tr>
+            <td class="roll-col">3</td>
+            <td><strong>Scrap-Guild Mechanics</strong></td>
+            <td><code>[HARDWARE]</code> & <code>[AUTO]</code></td>
+            <td>They strip abandoned vehicles and Safehouse perimeters unless paid in tags or favors.</td>
+          </tr>
+          <tr>
+            <td class="roll-col">4</td>
+            <td><strong>The Ash Pilgrims</strong></td>
+            <td><code>[FOOD]</code> & Intel</td>
+            <td>They drive large herds toward rival camps—potentially sweeping through the players' sector.</td>
+          </tr>
+          <tr>
+            <td class="roll-col">5</td>
+            <td><strong>Harbor / Rail Syndicate</strong></td>
+            <td>Bulk Tags & Contraband</td>
+            <td>Black-market prices spike (double Value cost) until players complete a supply run for them.</td>
+          </tr>
+          <tr>
+            <td class="roll-col">6</td>
+            <td><strong>Feral Raiders</strong></td>
+            <td>Ambush & Salvage</td>
+            <td>They launch a direct raid on a nearby Haven or settlement during the next Downtime Phase.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="section-bar">CAMPAIGN FACTION CLOCK TRACKER (4 TICKS = WORLD EVENT)</div>
+      <div class="clock-row">
+        <div><strong>FACTION A:</strong> ___________________________  |  <strong>GOAL:</strong> ___________________________</div>
+        <div class="pips">○ ○ ○ ○</div>
+      </div>
+      <div class="clock-row">
+        <div><strong>FACTION B:</strong> ___________________________  |  <strong>GOAL:</strong> ___________________________</div>
+        <div class="pips">○ ○ ○ ○</div>
+      </div>
+      <div class="clock-row">
+        <div><strong>FACTION C:</strong> ___________________________  |  <strong>GOAL:</strong> ___________________________</div>
+        <div class="pips">○ ○ ○ ○</div>
+      </div>
+
+      <div class="section-bar blue">SEEDING THE 41-CARD BLUEPRINT & ASSET DECK</div>
+      <p style="margin-bottom:5px;">Do not hand players every high-tier schematic on Day 1. Gate your physical cards by campaign progression so scavenging and faction reputation feel earned:</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%;">TIER / PHASE</th>
+            <th style="width: 26%;">CARD PREFIXES</th>
+            <th>HOW OVERSEERS DISTRIBUTE THEM</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Tier 1: Starter</strong></td>
+            <td><code>STR-01</code> to <code>STR-04</code></td>
+            <td>Issued at Session Zero based on Survivor background/occupation.</td>
+          </tr>
+          <tr>
+            <td><strong>Tier 2: Field Gear</strong></td>
+            <td><code>WPN-01..04</code>, <code>FOD-01..05</code>, <code>GER-01..07</code>, <code>ENT-01..03</code></td>
+            <td>Found in workshops, clinics, and houses on a 2d6 Scavenge roll of 10+ or earned from friendly NPCs.</td>
+          </tr>
+          <tr>
+            <td><strong>Tier 3: Heavy & Rare</strong></td>
+            <td><code>WPN-05..13</code>, <code>GER-08..11</code>, <code>COM-01..03</code>, <code>VEH-01</code>, <code>MUT-02</code></td>
+            <td>Locked in military/police caches, faction vaults, or rewarded after completing major 3-Act missions.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sys-footer">
+      <span>SYS. SURVIVAL PROTOCOL // BEYOND DOSSIER 00</span>
+      <span>PAGE 04</span>
+    </div>
+  </div>
+
+  <!-- PAGE 05: THREAT & ASSET FORGE -->
+  <div class="page">
+    <div>
+      <div class="sys-header">
+        <div>
+          <div class="kicker">SECTION FOUR // HOMEBREW & CUSTOMIZATION</div>
+          <h1>05. THREAT & ASSET FORGE</h1>
+        </div>
+        <div class="page-badge">PAGE 05</div>
+      </div>
+
+      <p>Want to invent a hometown patrol truck, a new infected mutation, or a custom workbench recipe? Use these quick balance baselines so custom creations fit cleanly alongside official <em>Survival Protocol</em> cards.</p>
+
+      <div class="section-bar red">CREATING CUSTOM THREATS (THREAT // MUT-XX)</div>
+      <div class="formula-box">
+        <strong>BALANCE BASELINE:</strong> Standard Walkers have <strong>2 Health</strong>, <strong>0 Armor</strong>, and deal <strong>1 Damage</strong>. Keep early-campaign threats between <strong>1–4 Health</strong> and <strong>1–2 Damage</strong>. Reserve 6+ Health or 3+ Damage for armored juggernauts or multi-player boss encounters.
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 28%;">THREAT ROLE</th>
+            <th style="width: 20%;">TYPICAL STATS</th>
+            <th>DESIGN GUIDELINE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Skirmisher / Stalker</strong></td>
+            <td>2–4 HP | 0–1 Armor | 1 Dmg</td>
+            <td>High mobility, ambush, or grapple—forces players to spend Actions repositioning or helping allies.</td>
+          </tr>
+          <tr>
+            <td><strong>Hazard / Spitter</strong></td>
+            <td>2–3 HP | 0 Armor | 1 Dmg / Effect</td>
+            <td>Applies a condition (Infection, Stun, Blindness, or Gear Durability loss) instead of raw multi-damage.</td>
+          </tr>
+          <tr>
+            <td><strong>Brute / Gronk</strong></td>
+            <td>7–10 HP | 1–2 Armor | 2–3 Dmg</td>
+            <td>Slow but punishing; give it a clear weakness (explosives, heavy weapons, or environmental hazards).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="section-bar blue">CREATING CUSTOM RECIPES & VEHICLES</div>
+      <p style="margin-bottom:4px;"><strong>Workbench Recipes (<code>RECIPE // XXX-XX</code>):</strong></p>
+      <p style="margin-bottom:6px;">• <strong>Cost vs. Payoff:</strong> A basic utility or snack recipe should cost <strong>1–2 Item Tags</strong> and take <strong>1–20 minutes</strong>. High-impact weapons, armor, or radios should cost <strong>2–4 Tags</strong> (including <code>[AUTO]</code> or <code>[WEAPONS & AMMO]</code>) and require <strong>30–60+ minutes</strong> or Downtime hours.</p>
+      <p style="margin-bottom:8px;">• <strong>Drawbacks Keep Tension High:</strong> Pair strong bonuses with a clear trade-off—such as extra noise, jamming on snake eyes, or movement penalties.</p>
+
+      <p style="margin-bottom:4px;"><strong>Vehicles & Assets (<code>ASSET // VEH-XX</code>):</strong></p>
+      <p style="margin-bottom:0;">• <strong>Compact / Sedan:</strong> 10–15 Trunk Slots, Ram Damage 2, low fuel burn.<br>
+      • <strong>Pickup / Utility Truck (e.g., <code>VEH-01</code>):</strong> 25–30 Trunk Slots, Ram Damage 3–4, louder engine.<br>
+      • <strong>Armored / Heavy Rig:</strong> 30–40 Trunk Slots, Ram Damage 4–5, high Fuel consumption and higher risk of getting bogged down in tight ruins.</p>
+    </div>
+
+    <div class="sys-footer">
+      <span>SYS. SURVIVAL PROTOCOL // BEYOND DOSSIER 00</span>
+      <span>PAGE 05</span>
+    </div>
+  </div>
+
+  <!-- PAGE 06: BLANK PRINTABLE HOMEBREW CARDS -->
+  <div class="page">
+    <div>
+      <div class="sys-header">
+        <div>
+          <div class="kicker">OVERSEER ASSETS // PRINT & CUT SCHEMATIC TEMPLATES</div>
+          <h1>06. BLANK HOMEBREW CARDS</h1>
+        </div>
+        <div class="page-badge">PAGE 06</div>
+      </div>
+
+      <div class="cut-note">--- PRINT PAGE, SKETCH OR LABEL SCHEMATICS, AND CUT ALONG OUTER CARD BORDERS ---</div>
+
+      <!-- BLANK CARD 1: RECIPE -->
+      <div class="blank-card recipe-card">
+        <div class="card-art-slot">
+          <div><strong>SYS. SURVIVAL PROTOCOL</strong></div>
+          <div class="card-art-box">SCHEMATIC / ICON ART<br>(RECIPE // CUSTOM)</div>
+          <div>FIG __. ____________</div>
+        </div>
+        <div class="card-body-slot">
+          <div>
+            <div class="card-top">
+              <span>NAME: ______________________</span>
+              <span>RECIPE // _________</span>
+            </div>
+            <div class="fill-line"><strong>SUBTITLE / CLASS:</strong> ___________________________________</div>
+            <div class="fill-line"><strong>TAGS REQ:</strong> [________] x__   [________] x__   <strong>TIME:</strong> ________</div>
+            <div class="fill-line" style="border-bottom:none;"><strong>RESULT / EFFECT:</strong></div>
+            <div class="fill-line">_______________________________________________________</div>
+            <div class="fill-line">_______________________________________________________</div>
+          </div>
+          <div class="card-foot">
+            <span>TWO PART TRADING // CUSTOM OVERSEER CARD</span>
+            <span>CRAFT. REV 1.0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLANK CARD 2: VEHICLE / ASSET -->
+      <div class="blank-card asset-card">
+        <div class="card-art-slot">
+          <div><strong>SYS. SURVIVAL PROTOCOL</strong></div>
+          <div class="card-art-box">VEHICLE / ASSET ART<br>(ASSET // VEH-XX)</div>
+          <div>FIG __. TRANSPORT</div>
+        </div>
+        <div class="card-body-slot">
+          <div>
+            <div class="card-top">
+              <span>VEHICLE / ASSET: ___________</span>
+              <span>ASSET // __________</span>
+            </div>
+            <div class="fill-line"><strong>INTEGRITY:</strong> ____%  |  <strong>FUEL:</strong> ___  |  <strong>TRUNK:</strong> ___ SLOTS</div>
+            <div class="fill-line"><strong>RAM DAMAGE:</strong> _____________  |  <strong>NOISE:</strong> ______________</div>
+            <div class="fill-line" style="border-bottom:none;"><strong>SPECIAL TRAITS / NOTES:</strong></div>
+            <div class="fill-line">_______________________________________________________</div>
+            <div class="fill-line">_______________________________________________________</div>
+          </div>
+          <div class="card-foot">
+            <span>TWO PART TRADING // CUSTOM OVERSEER CARD</span>
+            <span>ASSET. REV 1.0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLANK CARD 3: THREAT / MUTATION -->
+      <div class="blank-card threat-card">
+        <div class="card-art-slot">
+          <div><strong>SYS. SURVIVAL PROTOCOL</strong></div>
+          <div class="card-art-box">THREAT / SPECIMEN ART<br>(THREAT // MUT-XX)</div>
+          <div>FIG __. HORDE / MUTANT</div>
+        </div>
+        <div class="card-body-slot">
+          <div>
+            <div class="card-top">
+              <span>SPECIMEN: ___________________</span>
+              <span>THREAT // _________</span>
+            </div>
+            <div class="fill-line"><strong>HEALTH:</strong> ____  |  <strong>ARMOR:</strong> ____  |  <strong>DAMAGE:</strong> ____  |  <strong>SPEED:</strong> ____</div>
+            <div class="fill-line"><strong>TARGETING / BEHAVIOR:</strong> ________________________________</div>
+            <div class="fill-line" style="border-bottom:none;"><strong>TACTICAL TRAIT / WEAKNESS:</strong></div>
+            <div class="fill-line">_______________________________________________________</div>
+            <div class="fill-line">_______________________________________________________</div>
+          </div>
+          <div class="card-foot">
+            <span>TWO PART TRADING // CUSTOM OVERSEER CARD</span>
+            <span>THREAT. REV 1.0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sys-footer">
+      <span>END OF BEYOND DOSSIER 00 // STAY ALIVE</span>
+      <span>PAGE 06</span>
+    </div>
+  </div>
+
+  <!-- BACK COVER: EDGE GRIDLINES ONLY -->
+  <div class="page back-cover">
+    <div class="back-edge-frame"></div>
+  </div>
+
+</body>
+</html>

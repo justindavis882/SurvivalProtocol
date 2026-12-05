@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OVERSEER CONSOLE // Survival Protocol</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&display=swap');
+
+  :root {
+    --bg: #05001F;
+    --panel: #0b082e;
+    --border: #253668;
+    --accent: #3b82f6;
+    --danger: #ef4444;
+    --warn: #f59e0b;
+    --ok: #10b981;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'JetBrains Mono', monospace; padding: 16px; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+
+  .top-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    background: var(--panel); border: 2px solid var(--danger); padding: 12px 16px; margin-bottom: 16px;
+  }
+  .top-bar h1 { font-size: 18px; color: #fff; }
+  .sync-pill { font-size: 11px; padding: 4px 10px; background: #030014; border: 1px solid var(--ok); color: var(--ok); }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 850px) { .grid { grid-template-columns: 1fr; } }
+
+  .box { background: var(--panel); border: 1.5px solid var(--border); padding: 14px; margin-bottom: 16px; }
+  .box h2 { font-size: 13px; color: #60a5fa; border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 12px; letter-spacing: 1px; }
+
+  .decibel-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 12px; }
+  .pip-btn {
+    padding: 12px 4px; font-family: inherit; font-weight: 800; font-size: 14px;
+    background: #030014; color: var(--muted); border: 1.5px solid var(--border); cursor: pointer;
+  }
+  .pip-btn.active { background: var(--warn); color: #000; border-color: #fff; }
+  .pip-btn.max.active { background: var(--danger); color: #fff; }
+
+  .btn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .btn {
+    padding: 9px 10px; font-family: inherit; font-size: 11px; font-weight: 700;
+    background: #130e47; color: #fff; border: 1px solid var(--accent); cursor: pointer; text-align: center;
+  }
+  .btn:hover { background: var(--accent); color: #05001F; }
+  .btn.red { border-color: var(--danger); background: #2c0b14; }
+  .btn.red:hover { background: var(--danger); color: #fff; }
+  .btn.amber { border-color: var(--warn); background: #2b1d07; }
+  .btn.amber:hover { background: var(--warn); color: #000; }
+
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 10px; color: var(--muted); margin-bottom: 3px; }
+  input, select {
+    width: 100%; background: #030014; border: 1px solid var(--border); color: #fff;
+    padding: 7px 9px; font-family: inherit; font-size: 12px;
+  }
+
+  .threat-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    background: #030014; border: 1px solid var(--border); padding: 8px; margin-bottom: 6px; font-size: 12px;
+  }
+  .hp-controls { display: flex; gap: 4px; align-items: center; }
+  .mini-btn {
+    padding: 4px 8px; font-family: inherit; font-weight: 800; font-size: 11px;
+    background: #1e293b; color: #fff; border: 1px solid #475569; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <div>
+      <div style="font-size:10px; color:#fca5a5; letter-spacing:1.5px;">OVERSEER EYES ONLY // TABLE CONTROLLER</div>
+      <h1>SURVIVAL PROTOCOL // LIVE SESSION DECK</h1>
+    </div>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <span id="syncStatus" class="sync-pill">READY</span>
+      <a href="monitor.html" target="_blank" class="btn">OPEN PLAYER MONITOR ↗</a>
+      <a href="index.html" class="btn">HUB</a>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- LEFT COLUMN: DECIBEL GAUGE & SFX TRIGGERS -->
+    <div>
+      <div class="box">
+        <h2>01 // THE DECIBEL GAUGE (NOISE & HORDE TENSION)</h2>
+        <div class="decibel-row" id="decibelButtons">
+          <button class="pip-btn" onclick="setDecibel(0, 'tick')">0</button>
+          <button class="pip-btn" onclick="setDecibel(1, 'tick')">1</button>
+          <button class="pip-btn" onclick="setDecibel(2, 'tick')">2</button>
+          <button class="pip-btn" onclick="setDecibel(3, 'tick')">3</button>
+          <button class="pip-btn" onclick="setDecibel(4, 'tick')">4</button>
+          <button class="pip-btn" onclick="setDecibel(5, 'tick')">5</button>
+          <button class="pip-btn max" onclick="triggerAmbush()">6: PEG!</button>
+        </div>
+        <div class="btn-grid">
+          <button class="btn" onclick="adjustDecibel(1, 'tick')">+1 TICK (Stealth Fail / Suppressed)</button>
+          <button class="btn amber" onclick="adjustDecibel(2, 'door')">+2 TICKS (Kick Door / Glass)</button>
+          <button class="btn amber" onclick="adjustDecibel(3, 'gunshot')">+3 TICKS (Unsuppressed Pistol)</button>
+          <button class="btn red" onclick="triggerAmbush()">INSTANT FILL (Shotgun / Ambush!)</button>
+          <button class="btn" onclick="adjustDecibel(-1, 'quiet')">-1 TICK (10 Min Quiet Cooldown)</button>
+          <button class="btn" onclick="setDecibel(0, 'quiet')">RESET GAUGE TO 0</button>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>02 // INSTANT SFX & TABLE BROADCAST ALERTS</h2>
+        <div class="btn-grid" style="margin-bottom:10px;">
+          <button class="btn" onclick="fireSfx('radio', 'INCOMING SHORTWAVE TRANSMISSION...')">📻 RADIO STATIC</button>
+          <button class="btn red" onclick="fireSfx('screamer', 'SCREAMER SHRIEK! +3 DECIBEL TICKS!')">😱 SCREAMER SHRIEK</button>
+          <button class="btn red" onclick="fireSfx('coma', 'CRITICAL VITALS // COMA TIMER ACTIVE (3 ROUNDS)')">💓 COMA HEARTBEAT</button>
+          <button class="btn amber" onclick="fireSfx('watch', 'WATCH DIAL ADVANCED // MARK FOOD & STAMINA')">⏱ WATCH DIAL CHIME</button>
+        </div>
+        <div class="field">
+          <label>CUSTOM MONITOR TICKER / OVERSEER MESSAGE</label>
+          <div style="display:flex; gap:6px;">
+            <input type="text" id="alertInput" placeholder="e.g., SECTOR C-3 VAULT UNLOCKED // HORDE APPROACHING">
+            <button class="btn" onclick="pushCustomBanner()">SEND</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: WORLD STATE & ACTIVE THREAT BOARD -->
+    <div>
+      <div class="box">
+        <h2>03 // SECTOR, CLOCK & HAVEN STATUS</h2>
+        <div class="field">
+          <label>CURRENT SECTOR / LOCATION</label>
+          <input type="text" id="sectorInput" value="SECTOR A-1 // OUTSKIRTS" onchange="pushWorldState()">
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+          <div class="field">
+            <label>WATCH DIAL / IN-GAME TIME</label>
+            <input type="text" id="watchInput" value="08:00 // DAY 1" onchange="pushWorldState()">
+          </div>
+          <div class="field">
+            <label>SAFEHOUSE INTEGRITY (%)</label>
+            <input type="number" id="havenInput" value="60" min="0" max="100" step="5" onchange="pushWorldState()">
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>ACTIVE ENVIRONMENTAL HAZARD</label>
+          <select id="hazardInput" onchange="pushWorldState()">
+            <option value="CLEAR SKIES // NO PENALTY">Clear Skies (No Penalty)</option>
+            <option value="TORRENTIAL RAIN // -1 Gun Noise, Disadv. Navigation">Torrential Rain (-1 Gun Noise, Disadv. Nav)</option>
+            <option value="ABSOLUTE BLACKOUT // -2 Dark Penalty, Light = +1 Tick/10m">Absolute Blackout (-2 Dark Penalty)</option>
+            <option value="TOXIC SPILL SMOKE // -1 Stamina/Turn without Mask">Toxic Spill Smoke (-1 Stamina/Turn)</option>
+            <option value="WINTER FREEZE // 2x Stamina Move, Daily [FUEL] Req">Winter Freeze (2x Stamina Move)</option>
+            <option value="SUMMER HEATWAVE // Combat/Sprint Costs Food/Water">Summer Heatwave (Combat Costs Food/Water)</option>
+            <option value="SECTOR OVERRUN // 2x Travel Stamina, Disadv. Scavenge">SECTOR OVERRUN (2x Travel Stamina)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>04 // ACTIVE COMBAT THREAT BOARD (VISIBLE TO PLAYERS)</h2>
+        <div style="display:flex; gap:6px; margin-bottom:10px;">
+          <select id="presetThreat">
+            <option value="Walker|2|0|1">Walker (2 HP | 0 Armor | 1 Dmg)</option>
+            <option value="Runner|3|0|1">Runner (3 HP | 0 Armor | 1 Dmg)</option>
+            <option value="Screamer|2|0|0">Screamer (2 HP | Alarm +3 Ticks)</option>
+            <option value="Stalker|4|1|1">Stalker (4 HP | 1 Armor | Pinned)</option>
+            <option value="Spitter|2|0|1">Spitter (2 HP | Corrosive Bile)</option>
+            <option value="THE GRONK|8|1|3">THE GRONK (8 HP | Juggernaut | 3 Dmg)</option>
+            <option value="THE ALPHA|10|2|2">THE ALPHA (10 HP | Hive Mind)</option>
+          </select>
+          <button class="btn" onclick="addThreat()">+ SPAWN</button>
+          <button class="btn red" onclick="clearThreats()">CLEAR ALL</button>
+        </div>
+        <div id="threatList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const bc = new BroadcastChannel('survival_protocol_live');
+  let state = {
+    decibel: 0,
+    watchHour: '08:00 // DAY 1',
+    sector: 'SECTOR A-1 // OUTSKIRTS',
+    hazard: 'CLEAR SKIES // NO PENALTY',
+    havenIntegrity: 60,
+    alertBanner: 'SYSTEM ONLINE // AWAITING OVERSEER DIRECTIVE',
+    soundTrigger: 'none_0',
+    threats: []
+  };
+
+  function renderUI() {
+    const btns = document.querySelectorAll('#decibelButtons .pip-btn');
+    btns.forEach((b, idx) => {
+      b.classList.toggle('active', idx === state.decibel || (idx > 0 && idx <= state.decibel));
+    });
+
+    const list = document.getElementById('threatList');
+    if (state.threats.length === 0) {
+      list.innerHTML = '<div style="font-size:11px; color:#64748b;">No active hostiles on board.</div>';
+      return;
+    }
+    list.innerHTML = state.threats.map((t, i) => `
+      <div class="threat-row">
+        <div>
+          <strong>${t.name}</strong> <span style="color:#94a3b8;">(Armor ${t.armor} | Dmg ${t.dmg})</span>
+        </div>
+        <div class="hp-controls">
+          <span style="color:${t.hp > 0 ? '#10b981' : '#ef4444'}; font-weight:800;">HP: ${t.hp}/${t.maxHp}</span>
+          <button class="mini-btn" onclick="modThreatHp(${i}, -1)">-1</button>
+          <button class="mini-btn" onclick="modThreatHp(${i}, 1)">+1</button>
+          <button class="mini-btn" style="border-color:#ef4444;" onclick="removeThreat(${i})">✕</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function setDecibel(val, sfx) {
+    state.decibel = Math.max(0, Math.min(6, val));
+    if (state.decibel === 6) {
+      triggerAmbush();
+      return;
+    }
+    state.soundTrigger = `${sfx}_${Date.now()}`;
+    syncAll();
+  }
+
+  function adjustDecibel(delta, sfx) {
+    setDecibel(state.decibel + delta, sfx);
+  }
+
+  function triggerAmbush() {
+    state.decibel = 6;
+    state.alertBanner = '⚠ DECIBEL GAUGE PEGGED OUT // HORDE AMBUSH TRIGGERED! ⚠';
+    state.soundTrigger = `ambush_${Date.now()}`;
+    syncAll();
+  }
+
+  function fireSfx(sfx, bannerText) {
+    state.alertBanner = bannerText;
+    state.soundTrigger = `${sfx}_${Date.now()}`;
+    syncAll();
+  }
+
+  function pushCustomBanner() {
+    const txt = document.getElementById('alertInput').value.trim();
+    if (!txt) return;
+    state.alertBanner = txt.toUpperCase();
+    state.soundTrigger = `radio_${Date.now()}`;
+    syncAll();
+  }
+
+  function pushWorldState() {
+    state.sector = document.getElementById('sectorInput').value.toUpperCase();
+    state.watchHour = document.getElementById('watchInput').value.toUpperCase();
+    state.havenIntegrity = parseInt(document.getElementById('havenInput').value || '0', 10);
+    state.hazard = document.getElementById('hazardInput').value;
+    syncAll();
+  }
+
+  function addThreat() {
+    const [name, hp, armor, dmg] = document.getElementById('presetThreat').value.split('|');
+    state.threats.push({ name, hp: Number(hp), maxHp: Number(hp), armor: Number(armor), dmg: Number(dmg) });
+    state.soundTrigger = `spawn_${Date.now()}`;
+    syncAll();
+  }
+
+  function modThreatHp(idx, delta) {
+    state.threats[idx].hp = Math.max(0, state.threats[idx].hp + delta);
+    state.soundTrigger = `hit_${Date.now()}`;
+    syncAll();
+  }
+
+  function removeThreat(idx) {
+    state.threats.splice(idx, 1);
+    syncAll();
+  }
+
+  function clearThreats() {
+    state.threats = [];
+    syncAll();
+  }
+
+  async function syncAll() {
+    renderUI();
+    const payload = {
+      decibel: state.decibel,
+      watchHour: state.watchHour,
+      sector: state.sector,
+      hazard: state.hazard,
+      havenIntegrity: state.havenIntegrity,
+      alertBanner: state.alertBanner,
+      soundTrigger: state.soundTrigger,
+      threatsJson: JSON.stringify(state.threats)
+    };
+
+    // 1. Instant local browser tab sync
+    bc.postMessage(payload);
+    localStorage.setItem('sp_live_state', JSON.stringify(payload));
+
+    // 2. Cloud sync to Google Sheets via Apps Script
+    const gasUrl = (localStorage.getItem('sp_gas_url') || '').trim();
+    const statusEl = document.getElementById('syncStatus');
+    if (!gasUrl) {
+      statusEl.textContent = 'LOCAL SYNC ONLY';
+      return;
+    }
+
+    statusEl.textContent = 'SYNCING...';
+    try {
+      await fetch(gasUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'updateState', updates: payload })
+      });
+      statusEl.textContent = 'CLOUD + LOCAL SYNCED ✓';
+    } catch (e) {
+      statusEl.textContent = 'CLOUD ERR (LOCAL OK)';
+    }
+  }
+
+  renderUI();
+</script>
+</body>
+</html>

@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Survival Protocol // Container Cards & Polyomino Loot Tiles</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&display=swap');
+
+  :root {
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #0f172a;
+    --paper: #ffffff;
+    --tint: #f1f5f9;
+    --blueprint: #0b3b8c;
+    --blueprint-mid: #1d4ed8;
+    --blueprint-light: #e0ebff;
+    --hazard: #991b1b;
+    --amber: #b45309;
+    --emerald: #065f46;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: #1e293b;
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    color: var(--ink);
+    line-height: 1.32;
+    padding: 20px 0;
+  }
+
+  .page {
+    width: 8.5in;
+    height: 11in;
+    background: var(--paper);
+    margin: 0 auto 24px auto;
+    padding: 0.42in 0.48in;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow: hidden;
+  }
+
+  .sys-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 3px solid var(--line);
+    padding-bottom: 5px;
+    margin-bottom: 8px;
+  }
+
+  .sys-header .kicker {
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .sys-header h1 {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+
+  .badge {
+    background: var(--blueprint);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 4px 9px;
+    letter-spacing: 1px;
+  }
+
+  .cut-banner {
+    text-align: center;
+    font-size: 8.5px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.6px;
+    margin-bottom: 8px;
+  }
+
+  /* 2x3 Grid of Container Cards */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 10px;
+    flex: 1;
+  }
+
+  .bag-card {
+    border: 2px solid var(--blueprint);
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .bag-top {
+    background: var(--blueprint);
+    color: #fff;
+    padding: 4px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+
+  .bag-title-row {
+    padding: 5px 8px 3px 8px;
+    border-bottom: 1.5px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .bag-name {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .bag-tag-lock {
+    font-size: 8px;
+    font-weight: 800;
+    background: var(--tint);
+    border: 1px solid var(--line);
+    padding: 1px 5px;
+  }
+
+  .bag-visuals {
+    display: grid;
+    grid-template-columns: 38% 62%;
+    padding: 6px 8px;
+    gap: 8px;
+    align-items: center;
+    flex: 1;
+  }
+
+  .footprint-box {
+    border-right: 1px dashed #94a3b8;
+    padding-right: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+
+  .subgrid-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+
+  .mini-label {
+    font-size: 7.2px;
+    font-weight: 800;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    text-align: center;
+  }
+
+  /* Polyomino Shape Visualizers */
+  .shape-grid {
+    display: inline-grid;
+    gap: 2px;
+    background: var(--line);
+    border: 2px solid var(--line);
+  }
+
+  .fp-cell {
+    width: 15px;
+    height: 15px;
+    background: var(--blueprint);
+  }
+
+  .sub-grid {
+    display: inline-grid;
+    gap: 2px;
+    background: #64748b;
+    border: 1.5px dashed var(--blueprint);
+  }
+
+  .sub-cell {
+    width: 18px;
+    height: 18px;
+    background: var(--blueprint-light);
+  }
+
+  .bag-rule {
+    padding: 4px 8px;
+    background: var(--tint);
+    border-top: 1px solid #cbd5e1;
+    font-size: 8px;
+    line-height: 1.28;
+  }
+
+  .bag-foot {
+    padding: 2px 8px;
+    border-top: 1px solid var(--line);
+    font-size: 7px;
+    font-weight: 700;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* Page 02: Polyomino Item Tag Tiles */
+  .rules-strip {
+    border: 1.5px solid var(--line);
+    background: var(--tint);
+    padding: 6px 9px;
+    font-size: 8.6px;
+    margin-bottom: 10px;
+  }
+
+  .tile-section-title {
+    background: var(--ink);
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    letter-spacing: 0.8px;
+    margin-bottom: 7px;
+    text-transform: uppercase;
+  }
+
+  .tile-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    align-items: flex-start;
+  }
+
+  .poly-tile {
+    border: 2px dashed var(--line);
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4px 6px;
+    font-size: 8px;
+    position: relative;
+  }
+
+  .poly-tile.t-med { background: #fef2f2; border-color: var(--hazard); }
+  .poly-tile.t-hw  { background: #eff6ff; border-color: var(--blueprint); }
+  .poly-tile.t-food{ background: #ecfdf5; border-color: var(--emerald); }
+  .poly-tile.t-auto{ background: #fffbeb; border-color: var(--amber); }
+  .poly-tile.t-wpn { background: #f1f5f9; border-color: var(--ink); }
+
+  /* Scaled Polyomino Cutout Sizes */
+  .size-1x1 { width: 1.05in; height: 1.05in; }
+  .size-1x2 { width: 2.10in; height: 1.05in; }
+  .size-2x2 { width: 2.10in; height: 1.65in; }
+  .size-1x4 { width: 3.60in; height: 0.85in; }
+
+  .tile-head {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 800;
+    font-size: 7.5px;
+    border-bottom: 1px solid rgba(15,23,42,0.25);
+    padding-bottom: 2px;
+  }
+
+  .tile-name {
+    font-weight: 800;
+    font-size: 9px;
+    margin: 3px 0 1px 0;
+    text-transform: uppercase;
+  }
+
+  .tile-meta {
+    font-size: 7.4px;
+    color: var(--muted);
+  }
+
+  .sys-footer {
+    border-top: 2px solid var(--line);
+    padding-top: 4px;
+    margin-top: 6px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  @media print {
+    body {
+      background: none;
+      padding: 0;
+    }
+    .page {
+      margin: 0;
+      box-shadow: none;
+      page-break-after: always;
+    }
+    .page:last-child {
+      page-break-after: auto;
+    }
+    @page {
+      size: letter portrait;
+      margin: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- PAGE 01: 6 CONTAINER CARDS (BAG-01 TO BAG-06) -->
+  <div class="page">
+    <div>
+      <div class="sys-header">
+        <div>
+          <div class="kicker">SYS. SURVIVAL PROTOCOL // INVENTORY TETRIS EXPANSION</div>
+          <h1>CONTAINER & STORAGE CARDS</h1>
+        </div>
+        <div class="badge">ASSET // BAG-01..06</div>
+      </div>
+
+      <div class="cut-banner">--- PRINT ON CARDSTOCK & CUT ALONG SOLID BLUE BORDERS // PLACE ITEMS ON SUB-GRIDS ---</div>
+    </div>
+
+    <div class="cards-grid">
+      <!-- BAG-01 -->
+      <div class="bag-card">
+        <div>
+          <div class="bag-top">
+            <span>SYS. SURVIVAL PROTOCOL</span>
+            <span>ASSET // BAG-01</span>
+          </div>
+          <div class="bag-title-row">
+            <span class="bag-name">First Aid Pouch</span>
+            <span class="bag-tag-lock">[MEDICAL] ONLY</span>
+          </div>
+        </div>
+        <div class="bag-visuals">
+          <div class="footprint-box">
+            <div class="mini-label">PACK SIZE: 1×1</div>
+            <div class="shape-grid" style="grid-template-columns: repeat(1, 15px);">
+              <div class="fp-cell"></div>
+            </div>
+          </div>
+          <div class="subgrid-box">
+            <div class="mini-label">HOLDS: 2×2 (4 SLOTS)</div>
+            <div class="sub-grid" style="grid-template-columns: repeat(2, 18px);">
+              <div class="sub-cell"></div><div class="sub-cell"></div>
+              <div class="sub-cell"></div><div class="sub-cell"></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="bag-rule"><strong>RESULT:</strong> Stores up to 4 small <code>[MEDICAL]</code> items (Bandages, Painkillers, Suppressants, Syringes) while using only 1 Pack slot.</div>
+          <div class="bag-foot"><span>TWO PART TRADING</span><span>GEAR. REV 1.0</span></div>
+        </div>
+      </div>
+
+      <!-- BAG-02 -->
+      <div class="bag-card">
+        <div>
+          <div class="bag-top">
+            <span>SYS. SURVIVAL PROTOCOL</span>
+            <span>ASSET // BAG-02</span>
+          </div>
+          <div class="bag-title-row">
+            <span class="bag-name">Canvas Tool Roll</span>
+            <span class="bag-tag-lock">[HARDWARE]/[AUTO]</span>
+          </div>
+        </div>
+        <div class="bag-visuals">
+          <div class="footprint-box">
+            <div class="mini-label">PACK SIZE: 1×3</div>
+            <div class="shape-grid" style="grid-template-columns: repeat(1, 15px);">
+              <div class="fp-cell"></div>
+              <div class="fp-cell"></div>
+              <div class="fp-cell"></div>
+            </div>
+          </div>
+          <div class="subgrid-box">
+            <div class="mini-label">HOLDS: 2×4 (8 SLOTS)</div>
+            <div class="sub-grid" style="grid-template-columns: repeat(4, 18px);">
+              <div class="sub-cell"></div><div class="sub-cell"></div><div class="sub-cell"></div><div class="sub-cell"></div>
+              <div class="sub-cell"></div><div class="sub-cell"></div><div class="sub-cell"></div><div class="sub-cell"></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="bag-rule"><strong>RESULT:</strong> Unrolls at a Workbench. Stores up to 8 <code>[HARDWARE]</code> or <code>[AUTO]</code> salvage tags and grants +1 to repair rolls.</div>
+          <div class="bag-foot"><span>TWO PART TRADING</span><span>GEAR. REV 1.0</span></div>
+        </div>
+      </div>
+
+      <!-- BAG-03 -->
+      <div class="bag-card">
+        <div>
+          <div class="bag-top">
+            <span>SYS. SURVIVAL PROTOCOL</span>
+            <span>ASSET // BAG-03</span>
+          </div>
+          <div class="bag-title-row">
+            <span class="bag-name">Surplus Ammo Can</span>
+            <span class="bag-tag-lock">[WEAPONS & AMMO]</span>
+          </div>
+        </div>
+        <div class="bag-visuals">
+          <div class="footprint-box">
+            <div class="mini-label">PACK SIZE: 1×2</div>
+            <div class="shape-grid" style="grid-template-columns: repeat(1, 15px);">
+              <div class="fp-cell"></div>
+              <div class="fp-cell"></div>
+            </div>
+          </div>
+          <div class="subgrid-box">
+            <div class="mini-label">HOLDS: 2×3 (6 SLOTS)</div>
+            <div class="sub-grid" style="grid-template-columns: repeat(3, 18px);">
+              <div class="sub-cell"></div><div class="sub-cell"></div><div class="sub-cell"></div>
+              <div class="sub-cell"></div><div class="sub-cell"></div><div class="sub-cell"></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="bag-rule"><strong>RESULT:</strong> Gasket-sealed steel box. Holds 6 ammo/explosive items and protects contents from Monsoon moisture & jams.</div>
+          <div class="bag-foot"><span>TWO PART TRADING</span><span>GEAR. REV 1.0</span></div>
+        </div>
+      </div>
+
+      <!-- BAG-04 -->
+      <div class="bag-card">
+        <div>
+          <div class="bag-top">
+            <span>SYS. SURVIVAL PROTOCOL</span>
+            <span>ASSET // BAG-04</span>
+          </div>
+          <div class="bag-title-row">
+            <span class="bag-name">Insulated Cooler</span>
+            <span class="bag-tag-lock">[FOOD] ONLY</span>
+          </div>
+        </div>
+        <div class="bag-visuals">
+          <div class="footprint-box">
+            <div class="mini-label">PACK SIZE: 2×2</div>
+            <div class="shape-grid" style="grid-template-columns: repeat(2, 15px);">
+              <div class="fp-cell"></div><div class="fp-cell"></div>
+              <div class="fp-cell"></div><div class="fp-cell"></div>
+            </div>
+          </div>
+          <div class="subgrid-box">
+            <div class="mini-label">HOLDS: 3×3 (9 SLOTS)</div>
+            <div class="sub-grid" style="grid-template-columns: repeat(3, 16px);">
+              <div class="sub-cell" style="width:16px;height:16px;"></div><div class="sub-cell" style="width:16px;height:16px;"></div><div class="sub-cell" style="width:16px;height:16px;"></div>
+              <div class="sub-cell" style="width:16px;height:16px;"></div><div class="sub-cell" style="width:16px;height:16px;"></div><div class="sub-cell" style="width:16px;height:16px;"></div>
+              <div class="sub-cell" style="width:16px;height:16px;"></div><div class="sub-cell" style="width:16px;height:16px;"></div><div class="sub-cell" style="width:16px;height:16px;"></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="bag-rule"><strong>RESULT:</strong> Holds 9 <code>[FOOD]</code>/water items. Prevents unpreserved food from spoiling during Summer heatwaves.</div>
+          <div class="bag-foot"><span>TWO PART TRADING</span><span>GEAR. REV 1.0</span></div>
+        </div>
+      </div>
+
+      <!-- BAG-05 -->
+      <div class="bag-card">
+        <div>
+          <div class="bag-top">
+            <span>SYS. SURVIVAL PROTOCOL</span>
+            <span>ASSET // BAG-05</span>
+          </div>
+          <div class="bag-title-row">
+            <span class="bag-name">Tactical Waist Pack</span>
+            <span class="bag-tag-lock">RIG EXPANSION</span>
+          </div>
+        </div>
+        <div class="bag-visuals">
+          <div class="footprint-box">
+            <div class="mini-label">PACK SIZE: 0 (WORN)</div>
+            <div style="font-size:8px; font-weight:800; color:var(--blueprint); border:1.5px solid var(--blueprint); padding:4px 6px;">BELT SLOT</div>
+          </div>
+          <div class="subgrid-box">
+            <div class="mini-label">HOLDS: 1×3 (3 SLOTS)</div>
+            <div class="sub-grid" style="grid-template-columns: repeat(3, 18px);">
+              <div class="sub-cell"></div><div class="sub-cell"></div><div class="sub-cell"></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="bag-rule"><strong>RESULT:</strong> Clips onto your Rig (0 Pack slots used). Holds three 1×1 items for <strong>0-Action Quick Access</strong> in combat.</div>
+          <div class="bag-foot"><span>TWO PART TRADING</span><span>GEAR. REV 1.0</span></div>
+        </div>
+      </div>
+
+      <!-- BAG-06 -->
+      <div class="bag-card">
+        <div>
+          <div class="bag-top">
+            <span>SYS. SURVIVAL PROTOCOL</span>
+            <span>ASSET // BAG-06</span>
+          </div>
+          <div class="bag-title-row">
+            <span class="bag-name">Military Rucksack</span>
+            <span class="bag-tag-lock">PACK UPGRADE</span>
+          </div>
+        </div>
+        <div class="bag-visuals">
+          <div class="footprint-box">
+            <div class="mini-label">REPLACES PACK</div>
+            <div style="font-size:8px; font-weight:800; color:var(--hazard); border:1.5px solid var(--hazard); padding:4px 6px;">HEAVY FRAME</div>
+          </div>
+          <div class="subgrid-box">
+            <div class="mini-label">EXPANDS PACK TO 30</div>
+            <div class="sub-grid" style="grid-template-columns: repeat(5, 14px);">
+              <div class="sub-cell" style="width:14px;height:14px;"></div><div class="sub-cell" style="width:14px;height:14px;"></div><div class="sub-cell" style="width:14px;height:14px;"></div><div class="sub-cell" style="width:14px;height:14px;"></div><div class="sub-cell" style="width:14px;height:14px;"></div>
+              <div class="sub-cell" style="width:14px;height:14px;"></div><div class="sub-cell" style="width:14px;height:14px;"></div><div class="sub-cell" style="width:14px;height:14px;"></div><div class="sub-cell" style="width:14px;height:14px;"></div><div class="sub-cell" style="width:14px;height:14px;"></div>
+              <div class="sub-cell" style="width:14px;height:14px;"></div><div class="sub-cell" style="width:14px;height:14px;"></div><div class="sub-cell" style="width:14px;height:14px;"></div><div class="sub-cell" style="width:14px;height:14px;"></div><div class="sub-cell" style="width:14px;height:14px;"></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="bag-rule"><strong>RESULT:</strong> Expands your 20-slot Pack to 30 slots (add 2 extra rows). Imposes <strong>Disadvantage on Stealth</strong> while worn.</div>
+          <div class="bag-foot"><span>TWO PART TRADING</span><span>GEAR. REV 1.0</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sys-footer">
+      <span>SYS. SURVIVAL PROTOCOL // CONTAINER EXPANSION</span>
+      <span>TWO PART TRADING // PLAYTEST SET</span>
+    </div>
+  </div>
+
+  <!-- PAGE 02: CUT-OUT POLYOMINO LOOT & GEAR TILES -->
+  <div class="page">
+    <div>
+      <div class="sys-header">
+        <div>
+          <div class="kicker">SYS. SURVIVAL PROTOCOL // PHYSICAL TETRIS TOKENS</div>
+          <h1>CUT-OUT ITEM & LOOT TILES</h1>
+        </div>
+        <div class="badge" style="background:var(--ink);">PRINT & CUT</div>
+      </div>
+
+      <div class="rules-strip">
+        <strong>CONTAINER & TETRIS RULES:</strong> (1) A Container Card occupies its <strong>Pack Size</strong> inside your 20-slot Pack. (2) You may place matching Tag items onto a Container's sub-grid, but <strong>cannot put a Container inside another Container</strong>. (3) Retrieving an item from a Container inside your Pack costs <strong>1 Action</strong>.
+      </div>
+
+      <div class="tile-section-title">1×1 COMPACT ITEMS (FITS IN RIG, PACK, OR MATCHING POUCHES)</div>
+      <div class="tile-row">
+        <div class="poly-tile size-1x1 t-med">
+          <div class="tile-head"><span>1×1</span><span>[MED]</span></div>
+          <div class="tile-name">Painkillers</div>
+          <div class="tile-meta">+1 Health</div>
+        </div>
+        <div class="poly-tile size-1x1 t-med">
+          <div class="tile-head"><span>1×1</span><span>[MED]</span></div>
+          <div class="tile-name">Suppressant</div>
+          <div class="tile-meta">-1 Infection</div>
+        </div>
+        <div class="poly-tile size-1x1 t-med">
+          <div class="tile-head"><span>1×1</span><span>[MED]</span></div>
+          <div class="tile-name">Bandages</div>
+          <div class="tile-meta">Stop Bleed</div>
+        </div>
+        <div class="poly-tile size-1x1 t-food">
+          <div class="tile-head"><span>1×1</span><span>[FOOD]</span></div>
+          <div class="tile-name">Canned Food</div>
+          <div class="tile-meta">+1 Food</div>
+        </div>
+        <div class="poly-tile size-1x1 t-food">
+          <div class="tile-head"><span>1×1</span><span>[FOOD]</span></div>
+          <div class="tile-name">MRE Ration</div>
+          <div class="tile-meta">+2 Food</div>
+        </div>
+        <div class="poly-tile size-1x1 t-wpn">
+          <div class="tile-head"><span>1×1</span><span>[AMMO]</span></div>
+          <div class="tile-name">Ammo Box</div>
+          <div class="tile-meta">Fill 1 Track</div>
+        </div>
+        <div class="poly-tile size-1x1 t-hw">
+          <div class="tile-head"><span>1×1</span><span>[HW]</span></div>
+          <div class="tile-name">Duct Tape</div>
+          <div class="tile-meta">+1 Durability</div>
+        </div>
+      </div>
+
+      <div class="tile-section-title">1×2 MEDIUM GEAR (2 HORIZONTAL OR VERTICAL SLOTS)</div>
+      <div class="tile-row">
+        <div class="poly-tile size-1x2 t-wpn">
+          <div class="tile-head"><span>1×2 FOOTPRINT</span><span>SIDEARM / MELEE</span></div>
+          <div class="tile-name">9mm Sidearm / Scrap Machete</div>
+          <div class="tile-meta">2 Dmg (+3 Decibels) // 1 Dmg (Silent)</div>
+        </div>
+        <div class="poly-tile size-1x2 t-auto">
+          <div class="tile-head"><span>1×2 FOOTPRINT</span><span>[AUTO]</span></div>
+          <div class="tile-name">Full Fuel Jerrycan</div>
+          <div class="tile-meta">Restores 3 Vehicle Fuel Bubbles</div>
+        </div>
+        <div class="poly-tile size-1x2 t-food">
+          <div class="tile-head"><span>1×2 FOOTPRINT</span><span>[FOOD]</span></div>
+          <div class="tile-name">Pristine Water Jug</div>
+          <div class="tile-meta">Restores 3 Food / Water Bubbles</div>
+        </div>
+      </div>
+
+      <div class="tile-section-title">2×2 BULKY & 1×4 LONG ARMAMENTS (PACK OR VEHICLE TRUNK)</div>
+      <div class="tile-row">
+        <div class="poly-tile size-2x2 t-auto">
+          <div class="tile-head"><span>2×2 BLOCK</span><span>[AUTO]</span></div>
+          <div class="tile-name">Car Battery</div>
+          <div class="tile-meta">High-Tier Crafting / Power</div>
+        </div>
+        <div class="poly-tile size-2x2 t-hw">
+          <div class="tile-head"><span>2×2 BLOCK</span><span>[HW]</span></div>
+          <div class="tile-name">Portable Generator</div>
+          <div class="tile-meta">Powers Haven for 1 Week</div>
+        </div>
+        <div class="poly-tile size-2x2 t-wpn">
+          <div class="tile-head"><span>2×2 BLOCK</span><span>ARMOR</span></div>
+          <div class="tile-name">Scrap Armor Rig</div>
+          <div class="tile-meta">+3 AC // Stealth Disadv.</div>
+        </div>
+      </div>
+
+      <div class="tile-row" style="margin-bottom:0;">
+        <div class="poly-tile size-1x4 t-wpn">
+          <div class="tile-head"><span>1×4 LONG BAR (PACK / SLING ONLY)</span><span>LONG GUN</span></div>
+          <div class="tile-name">Rust-Pipe Rifle / Pump Shotgun</div>
+          <div class="tile-meta">3 Base Damage (Far) // Shotgun = Instant Decibel Fill</div>
+        </div>
+        <div class="poly-tile size-1x4 t-hw">
+          <div class="tile-head"><span>1×4 LONG BAR (PACK / SLING ONLY)</span><span>HEAVY MELEE</span></div>
+          <div class="tile-name">Rebar Spear / Fire Axe</div>
+          <div class="tile-meta">2 Base Damage // Silent Kill (0 Ticks)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sys-footer">
+      <span>CUT ALONG DASHED LINES // USE WITH PLAYER'S HANDBOOK PAGE 05</span>
+      <span>TWO PART TRADING</span>
+    </div>
+  </div>
+
+</body>
+</html>

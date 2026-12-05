@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLAYER MONITOR // SYS. SURVIVAL PROTOCOL</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap');
+
+  :root {
+    --bg: #030014;
+    --panel: #090626;
+    --border: #1e2e5c;
+    --accent: #3b82f6;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+    --ok: #10b981;
+    --text: #f8fafc;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    min-height: 100vh;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: background 0.25s;
+  }
+  body.ambush-flash { background: #3b050b; }
+
+  .hud-top {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 0.8fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .hud-card {
+    background: var(--panel);
+    border: 2px solid var(--border);
+    padding: 16px 20px;
+  }
+  .hud-label { font-size: 11px; color: #60a5fa; letter-spacing: 2px; margin-bottom: 6px; font-weight: 700; }
+  .hud-val { font-size: 22px; font-weight: 800; color: #fff; }
+
+  /* Massive 6-Segment Decibel Gauge */
+  .gauge-box {
+    background: var(--panel);
+    border: 2px solid var(--accent);
+    padding: 22px;
+    margin-bottom: 20px;
+  }
+  .gauge-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .gauge-title { font-size: 18px; font-weight: 800; letter-spacing: 2px; }
+  .gauge-readout { font-size: 20px; font-weight: 800; color: var(--warn); }
+
+  .segments {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    height: 76px;
+  }
+  .seg {
+    border: 2px solid #334155;
+    background: #05021c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 800;
+    color: #334155;
+    transition: 0.2s;
+  }
+  .seg.lit-low { background: #10b981; color: #030014; border-color: #a7f3d0; box-shadow: 0 0 18px rgba(16,185,129,0.5); }
+  .seg.lit-mid { background: #f59e0b; color: #030014; border-color: #fde68a; box-shadow: 0 0 20px rgba(245,158,11,0.6); }
+  .seg.lit-high { background: #ef4444; color: #fff; border-color: #fecaca; box-shadow: 0 0 26px rgba(239,68,68,0.85); }
+
+  .banner {
+    background: #110c3b;
+    border: 2px solid var(--accent);
+    padding: 16px 20px;
+    font-size: 18px;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    color: #93c5fd;
+  }
+  .banner.danger {
+    background: #7f1d1d;
+    border-color: #fca5a5;
+    color: #fff;
+  }
+
+  .threat-board {
+    background: var(--panel);
+    border: 2px solid var(--border);
+    padding: 18px 20px;
+    flex: 1;
+  }
+  .threat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .enemy-card {
+    border: 2px solid var(--danger);
+    background: #190714;
+    padding: 12px;
+  }
+  .enemy-card.dead { opacity: 0.35; border-color: #475569; }
+  .hp-pips { font-size: 18px; letter-spacing: 3px; color: var(--danger); margin-top: 6px; }
+
+  .bottom-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    font-size: 11px;
+    color: #64748b;
+  }
+  .audio-btn {
+    background: var(--accent);
+    color: #030014;
+    border: none;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+  <div>
+    <div class="hud-top">
+      <div class="hud-card">
+        <div class="hud-label">ACTIVE SECTOR // COORDINATES</div>
+        <div class="hud-val" id="mSector">SECTOR A-1 // OUTSKIRTS</div>
+      </div>
+      <div class="hud-card">
+        <div class="hud-label">WATCH DIAL // TIMELINE</div>
+        <div class="hud-val" id="mWatch">08:00 // DAY 1</div>
+      </div>
+      <div class="hud-card">
+        <div class="hud-label">HAVEN INTEGRITY</div>
+        <div class="hud-val" id="mHaven" style="color:var(--ok);">60%</div>
+      </div>
+    </div>
+
+    <div class="hud-card" style="margin-bottom:20px; padding:12px 20px;">
+      <span class="hud-label" style="margin-right:10px;">ENVIRONMENTAL STATUS:</span>
+      <span id="mHazard" style="font-weight:800; color:#fde68a;">CLEAR SKIES // NO PENALTY</span>
+    </div>
+
+    <div class="gauge-box">
+      <div class="gauge-header">
+        <div class="gauge-title">DECIBEL GAUGE // PROXIMITY THREAT LEVEL</div>
+        <div class="gauge-readout" id="mDecibelText">0 / 6 TICKS (SILENT)</div>
+      </div>
+      <div class="segments" id="mSegments">
+        <div class="seg">1</div>
+        <div class="seg">2</div>
+        <div class="seg">3</div>
+        <div class="seg">4</div>
+        <div class="seg">5</div>
+        <div class="seg">6</div>
+      </div>
+    </div>
+
+    <div class="banner" id="mBanner">SYSTEM ONLINE // AWAITING OVERSEER DIRECTIVE</div>
+
+    <div class="threat-board">
+      <div class="hud-label">ACTIVE HOSTILE SIGNATURES</div>
+      <div class="threat-grid" id="mThreats">
+        <div style="color:#64748b; font-size:13px;">NO IMMEDIATE HOSTILES DETECTED IN ZONE.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <span>SYS. SURVIVAL PROTOCOL // LIVE TABLE TELEMETRY</span>
+    <button class="audio-btn" id="audioBtn" onclick="unlockAudio()">🔊 ENABLE TACTICAL AUDIO</button>
+  </div>
+
+<script>
+  let audioCtx = null;
+  let lastSoundId = '';
+
+  function unlockAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    document.getElementById('audioBtn').textContent = '🔊 AUDIO ARMED';
+    document.getElementById('audioBtn').style.background = '#10b981';
+    playTone('tick');
+  }
+
+  function playTone(type) {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (type === 'tick' || type === 'quiet') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(type === 'tick' ? 520 : 340, now);
+      gain.gain.setValueAtTime(0.25, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+      osc.start(now); osc.stop(now + 0.19);
+    } else if (type === 'door' || type === 'hit') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(140, now);
+      osc.frequency.exponentialRampToValueAtTime(45, now + 0.28);
+      gain.gain.setValueAtTime(0.4, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      osc.start(now); osc.stop(now + 0.31);
+    } else if (type === 'gunshot') {
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(35, now + 0.35);
+      gain.gain.setValueAtTime(0.5, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+      osc.start(now); osc.stop(now + 0.37);
+    } else if (type === 'ambush' || type === 'screamer') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(440, now);
+      osc.frequency.linearRampToValueAtTime(880, now + 0.25);
+      osc.frequency.linearRampToValueAtTime(380, now + 0.55);
+      osc.frequency.linearRampToValueAtTime(920, now + 0.85);
+      gain.gain.setValueAtTime(0.45, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+      osc.start(now); osc.stop(now + 0.92);
+      document.body.classList.add('ambush-flash');
+      setTimeout(() => document.body.classList.remove('ambush-flash'), 900);
+    } else if (type === 'coma') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(110, now);
+      gain.gain.setValueAtTime(0.5, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+      osc.start(now); osc.stop(now + 0.46);
+    } else if (type === 'watch' || type === 'radio' || type === 'spawn') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(660, now);
+      osc.frequency.setValueAtTime(880, now + 0.12);
+      gain.gain.setValueAtTime(0.25, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+      osc.start(now); osc.stop(now + 0.36);
+    }
+  }
+
+  function applyState(s) {
+    if (!s) return;
+    document.getElementById('mSector').textContent = s.sector || 'SECTOR A-1';
+    document.getElementById('mWatch').textContent = s.watchHour || '08:00';
+    document.getElementById('mHazard').textContent = s.hazard || 'CLEAR';
+
+    const haven = Number(s.havenIntegrity || 0);
+    const havenEl = document.getElementById('mHaven');
+    havenEl.textContent = haven + '%';
+    havenEl.style.color = haven <= 25 ? '#ef4444' : (haven < 75 ? '#f59e0b' : '#10b981');
+
+    const dec = Number(s.decibel || 0);
+    const labels = ['SILENT', 'LOW HUM', 'ECHOING', 'DANGEROUS', 'CRITICAL NOISE', 'CRITICAL NOISE', 'PEGGED OUT // AMBUSH!'];
+    document.getElementById('mDecibelText').textContent = `${dec} / 6 TICKS (${labels[dec] || ''})`;
+
+    const segs = document.querySelectorAll('#mSegments .seg');
+    segs.forEach((el, idx) => {
+      el.className = 'seg';
+      if (idx < dec) {
+        if (dec <= 2) el.classList.add('lit-low');
+        else if (dec <= 4) el.classList.add('lit-mid');
+        else el.classList.add('lit-high');
+      }
+    });
+
+    const bannerEl = document.getElementById('mBanner');
+    bannerEl.textContent = s.alertBanner || '';
+    bannerEl.classList.toggle('danger', dec >= 6 || (s.alertBanner || '').includes('AMBUSH') || (s.alertBanner || '').includes('COMA'));
+
+    let threats = [];
+    try { threats = JSON.parse(s.threatsJson || '[]'); } catch (e) {}
+    const tGrid = document.getElementById('mThreats');
+    if (!threats.length) {
+      tGrid.innerHTML = '<div style="color:#64748b; font-size:13px;">NO IMMEDIATE HOSTILES DETECTED IN ZONE.</div>';
+    } else {
+      tGrid.innerHTML = threats.map(t => {
+        const filled = '●'.repeat(Math.max(0, t.hp));
+        const empty = '○'.repeat(Math.max(0, t.maxHp - t.hp));
+        return `
+          <div class="enemy-card ${t.hp <= 0 ? 'dead' : ''}">
+            <div style="display:flex; justify-content:space-between; font-weight:800;">
+              <span>${t.name}</span>
+              <span>DMG: ${t.dmg} | ARM: ${t.armor}</span>
+            </div>
+            <div class="hp-pips">${filled}${empty}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    if (s.soundTrigger && s.soundTrigger !== lastSoundId) {
+      lastSoundId = s.soundTrigger;
+      const type = s.soundTrigger.split('_')[0];
+      playTone(type);
+    }
+  }
+
+  // 1. Instant local BroadcastChannel listener
+  const bc = new BroadcastChannel('survival_protocol_live');
+  bc.onmessage = (e) => applyState(e.data);
+
+  // 2. Cloud Google Sheets polling (every 2.5s for multi-device setups)
+  setInterval(async () => {
+    const gasUrl = (localStorage.getItem('sp_gas_url') || '').trim();
+    if (!gasUrl) {
+      const local = localStorage.getItem('sp_live_state');
+      if (local) applyState(JSON.parse(local));
+      return;
+    }
+    try {
+      const res = await fetch(gasUrl);
+      const data = await res.json();
+      if (data && data.ok && data.state) applyState(data.state);
+    } catch (e) {}
+  }, 2500);
+</script>
+</body>
+</html>

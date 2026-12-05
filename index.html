@@ -3,189 +3,383 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Survival Protocol - RPG System</title>
+<title>SYS. SURVIVAL PROTOCOL // Command Hub & Print Engine</title>
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&display=swap');
+
+  :root {
+    --bg: #05001F;
+    --panel: #0b082e;
+    --panel-alt: #110d3d;
+    --border: #253668;
+    --accent: #3b82f6;
+    --accent-bright: #60a5fa;
+    --danger: #ef4444;
+    --success: #10b981;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
   body {
-    background-color: #404040;
-    background-image: linear-gradient(45deg, #333 25%, transparent 25%, transparent 75%, #333 75%, #333), 
-                      linear-gradient(45deg, #333 25%, transparent 25%, transparent 75%, #333 75%, #333);
-    background-size: 20px 20px;
-    background-position: 0 0, 10px 10px;
-    font-family: "Lucida Console", Monaco, monospace;
-    color: #e0e0e0;
-    margin: 0;
-    padding: 40px 20px;
-    display: flex;
-    justify-content: center;
-  }
-  
-  .chassis {
-    background-color: #8c8c8c;
-    border-top: 4px solid #dfdfdf;
-    border-left: 4px solid #dfdfdf;
-    border-bottom: 4px solid #2b2b2b;
-    border-right: 4px solid #2b2b2b;
-    width: 100%;
-    max-width: 800px;
-    padding: 30px;
-    position: relative;
-    box-shadow: 10px 10px 15px rgba(0,0,0,0.6);
-  }
-
-  .hazard-tape {
-    background: repeating-linear-gradient(
-      -45deg,
-      #ffcc00,
-      #ffcc00 15px,
-      #111 15px,
-      #111 30px
-    );
-    height: 20px;
-    border-top: 3px solid #2b2b2b;
-    border-bottom: 3px solid #dfdfdf;
-    margin-bottom: 25px;
-  }
-
-  .crt-screen {
-    background-color: #051405;
-    border-top: 6px solid #1a1a1a;
-    border-left: 6px solid #1a1a1a;
-    border-bottom: 6px solid #b3b3b3;
-    border-right: 6px solid #b3b3b3;
-    padding: 25px;
-    color: #33ff00;
-    text-shadow: 0 0 4px #33ff00;
-    margin-bottom: 30px;
-  }
-
-  h1 {
-    margin-top: 0;
-    font-size: 2.2em;
-    border-bottom: 3px solid #33ff00;
-    padding-bottom: 10px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-  }
-
-  p {
-    line-height: 1.6;
-    font-size: 1.1em;
-  }
-
-  .btn-blocky {
-    display: block;
-    background-color: #b3b3b3;
-    color: #000;
-    font-family: Arial, sans-serif;
-    font-weight: bold;
-    text-transform: uppercase;
-    text-decoration: none;
-    padding: 12px 24px;
-    border-top: 4px solid #ffffff;
-    border-left: 4px solid #ffffff;
-    border-bottom: 4px solid #4d4d4d;
-    border-right: 4px solid #4d4d4d;
-    margin: 15px 15px 10px 0;
-    cursor: pointer;
-    transition: filter 0.1s;
-  }
-
-  .btn-blocky:active {
-    border-top: 4px solid #4d4d4d;
-    border-left: 4px solid #4d4d4d;
-    border-bottom: 4px solid #ffffff;
-    border-right: 4px solid #ffffff;
-    transform: translate(2px, 2px);
-  }
-
-  .legal-plate {
-    background-color: #d9d9d9;
-    color: #111;
-    border-top: 3px solid #fff;
-    border-left: 3px solid #fff;
-    border-bottom: 3px solid #555;
-    border-right: 3px solid #555;
-    padding: 20px;
-    font-family: Arial, sans-serif;
-    font-size: 0.95em;
-    display: flex;
-    align-items: center;
-    gap: 20px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
     line-height: 1.5;
+    padding: 20px;
   }
 
-  .screw-column {
+  .container { max-width: 1120px; margin: 0 auto; }
+
+  header {
+    border: 2px solid var(--accent);
+    background: var(--panel);
+    padding: 20px 24px;
+    margin-bottom: 20px;
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     justify-content: space-between;
-    height: 70px;
+    align-items: center;
+    gap: 16px;
   }
 
-  .screw {
-    width: 12px;
-    height: 12px;
-    background-color: #a6a6a6;
-    border-radius: 50%;
-    box-shadow: inset 1px 1px 2px #fff, inset -1px -1px 2px #333;
-    position: relative;
+  .kicker { color: var(--accent-bright); font-size: 11px; letter-spacing: 2px; font-weight: 700; }
+  h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; color: #fff; }
+  .subtitle { font-size: 12px; color: var(--muted); }
+
+  .nav-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .btn {
+    background: var(--panel-alt);
+    color: #fff;
+    border: 1.5px solid var(--accent);
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: 0.15s;
+  }
+  .btn:hover { background: var(--accent); color: #05001F; }
+  .btn.danger { border-color: var(--danger); color: #fecaca; }
+  .btn.danger:hover { background: var(--danger); color: #fff; }
+  .btn.success { border-color: var(--success); color: #a7f3d0; }
+  .btn.success:hover { background: var(--success); color: #05001F; }
+
+  .api-bar {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    font-size: 11px;
+  }
+  .api-bar input {
+    flex: 1;
+    min-width: 260px;
+    background: #030014;
+    border: 1px solid var(--border);
+    color: var(--accent-bright);
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 11px;
   }
 
-  .screw::after {
-    content: '';
-    position: absolute;
-    top: 5px;
-    left: 2px;
-    width: 8px;
-    height: 2px;
-    background-color: #444;
-    transform: rotate(45deg);
+  .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; }
+  @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--panel);
+    border: 1.5px solid var(--border);
+    padding: 18px;
+    margin-bottom: 20px;
+  }
+  .card h2 {
+    font-size: 15px;
+    color: var(--accent-bright);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+  }
+
+  .file-item {
+    border: 1px solid var(--border);
+    background: var(--panel-alt);
+    padding: 12px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .file-title { font-weight: 800; font-size: 13px; color: #fff; }
+  .file-meta { font-size: 11px; color: var(--muted); }
+  .file-btns { display: flex; gap: 6px; flex-shrink: 0; }
+
+  .form-group { margin-bottom: 12px; }
+  label { display: block; font-size: 11px; color: var(--accent-bright); margin-bottom: 4px; font-weight: 700; }
+  input[type="text"], select, textarea {
+    width: 100%;
+    background: #030014;
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 12px;
+  }
+  textarea { resize: vertical; min-height: 72px; }
+
+  .status-msg { margin-top: 10px; font-size: 12px; font-weight: 700; color: var(--success); }
+
+  footer {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
   }
 </style>
 </head>
 <body>
-
-<div class="chassis">
-  <img src="logo.png" alt="Two Part Trading Logo" width="250px" style="display: block; margin-left: auto; margin-right: auto;">
-
-  <div class="hazard-tape"></div>
-  
-  <div class="crt-screen">
-    <h1>Survival Protocol</h1>
-    <p>> SYSTEM INITIALIZED...</p>
-    <p>> LOADING CORE RULESET...</p>
-    <p>Welcome to Survival Protocol, a tabletop RPG system designed for intense, high-stakes scenarios. Equip your gear, gather your party, and prepare to face the unknown. The mechanics within are built to test endurance, strategy, and adaptability on the grid.</p>
-
-    <a href="compendium.html" class="btn-blocky">View the compendium (SRD)</a>
-    <a href="Player-Journals/journal.html" class="btn-blocky">Download Players Handbook and Journal</a>
-    <a href="GM-Dossiers/session00.html" class="btn-blocky">Download GM Dossier 00: End of the Line</a>
-    <a href="blueprints.html" class="btn-blocky">Download Printable Blueprint Cards</a>
-    <a href="https://justindavis882.github.io/SurvivalProtocol/store.html" target="_blank" class="btn-blocky">Purchase Physical Materials and Game Supplies</a>
-    
-  </div>
-
-  <div class="legal-plate">
-    <div class="screw-column">
-      <div class="screw"></div>
-      <div class="screw"></div>
-    </div>
-    
+<div class="container">
+  <header>
     <div>
-      <strong>COPYRIGHT & LICENSING NOTICE</strong><br>
-      Copyright &copy; Two Part Trading. All rights reserved.<br><br>
-      Permission is hereby granted to print and use the Survival Protocol system for personal, non-commercial tabletop campaigns. 
-      <br><br>You are free to adapt the rules for your home games. However, commercial use, monetization, reproduction, or distribution for profit is strictly prohibited. Please contact the studio for special requests.
+      <div class="kicker">TWO PART TRADING // HIGH-TENSION 2D6 ENGINE</div>
+      <h1>SYS. SURVIVAL PROTOCOL</h1>
+      <div class="subtitle">DIGITAL COMMAND HUB, PRINT ENGINE & LIVE TABLE SYNC</div>
     </div>
-    
-    <div class="screw-column" style="margin-left: auto;">
-      <div class="screw"></div>
-      <div class="screw"></div>
+    <div class="nav-actions">
+      <a href="overseer.html" class="btn danger">⚙ OVERSEER CONSOLE</a>
+      <a href="monitor.html" target="_blank" class="btn success">📺 LAUNCH PLAYER MONITOR</a>
+    </div>
+  </header>
+
+  <div class="api-bar">
+    <span><strong>APPS SCRIPT ENDPOINT:</strong></span>
+    <input type="text" id="gasUrl" placeholder="Paste Google Apps Script Web App /exec URL here...">
+    <button class="btn" onclick="saveGasUrl()">SAVE LINK</button>
+    <span id="linkStatus" style="color:var(--success);"></span>
+  </div>
+
+  <div class="grid-2">
+    <!-- LEFT: SYSTEM FILES & PRINT ENGINE -->
+    <div>
+      <div class="card">
+        <h2>01 // MASTER ARCHIVE & PRINT ENGINE</h2>
+        <p style="font-size:11.5px; color:var(--muted); margin-bottom:12px;">
+          Open any manual to read or hit <strong>PRINT PACKET</strong> to trigger clean US Letter print formatting for your table.
+        </p>
+
+        <div class="file-item">
+          <div>
+            <div class="file-title">SYS. Core Compendium (7 Pages)</div>
+            <div class="file-meta">Master 2d6 rules, Decibel Gauge, Bestiary, Vehicle & Barter engine.</div>
+          </div>
+          <div class="file-btns">
+            <a href="docs/Core_Compendium.pdf" target="_blank" class="btn">OPEN PDF</a>
+          </div>
+        </div>
+
+        <div class="file-item">
+          <div>
+            <div class="file-title">Player's Handbook & Field Journal (24 Pages)</div>
+            <div class="file-meta">Survivor vitals, Loadout Tetris grid, Safehouse ledger & Memorial log.</div>
+          </div>
+          <div class="file-btns">
+            <a href="docs/Players_Handbook.pdf" target="_blank" class="btn">OPEN PDF</a>
+          </div>
+        </div>
+
+        <div class="file-item">
+          <div>
+            <div class="file-title">GM Dossier 00: End of the Line (25 Pages)</div>
+            <div class="file-meta">Day Zero Meridian City scenario, Drop Tables, Municipal Grid & AI rules.</div>
+          </div>
+          <div class="file-btns">
+            <a href="docs/GM_Dossier_00.pdf" target="_blank" class="btn">OPEN PDF</a>
+          </div>
+        </div>
+
+        <div class="file-item">
+          <div>
+            <div class="file-title">Beyond Dossier 00 Expansion (8 Pages)</div>
+            <div class="file-meta">Sandbox World Architect, Blank 15×13 Grid, Faction Clocks & Homebrew Cards.</div>
+          </div>
+          <div class="file-btns">
+            <a href="docs/BeyondDossier00.html" target="_blank" class="btn">VIEW</a>
+            <button class="btn success" onclick="printDoc('docs/BeyondDossier00.html')">PRINT</button>
+          </div>
+        </div>
+
+        <div class="file-item">
+          <div>
+            <div class="file-title">Blueprint & Recipe Deck (41 Cards)</div>
+            <div class="file-meta">Craftable weapons, gear, rations, vehicles (VEH-01) & mutations (MUT-02).</div>
+          </div>
+          <div class="file-btns">
+            <a href="docs/Recipe_Cards.pdf" target="_blank" class="btn">OPEN PDF</a>
+          </div>
+        </div>
+
+        <div class="file-item">
+          <div>
+            <div class="file-title">Container Cards & Polyomino Loot Tiles</div>
+            <div class="file-meta">BAG-01..06 sub-grid storage cards + cut-out 1×1, 1×2, 2×2, 1×4 Tetris tokens.</div>
+          </div>
+          <div class="file-btns">
+            <a href="docs/containerCards.html" target="_blank" class="btn">VIEW</a>
+            <button class="btn success" onclick="printDoc('docs/containerCards.html')">PRINT</button>
+          </div>
+        </div>
+
+        <div class="file-item" style="margin-bottom:0;">
+          <div>
+            <div class="file-title">Alpha Playtest Quick-Start & Debrief Sheet</div>
+            <div class="file-meta">1-page table reference cheat sheet + post-session feedback form.</div>
+          </div>
+          <div class="file-btns">
+            <a href="docs/online_viewer_net.htm" target="_blank" class="btn">VIEW</a>
+            <button class="btn success" onclick="printDoc('docs/online_viewer_net.htm')">PRINT</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: PLAYER INTAKE & MEDIA REQUEST FORM -->
+    <div>
+      <div class="card">
+        <h2>02 // PLAYTEST INTAKE & MEDIA REQUESTS</h2>
+        <p style="font-size:11.5px; color:var(--muted); margin-bottom:12px;">
+          Join a local South Jersey playtest table or request a creator/press review copy from <strong>Two Part Trading</strong>.
+        </p>
+
+        <form id="intakeForm" onsubmit="submitIntake(event)">
+          <div class="form-group">
+            <label>TRANSMISSION TYPE</label>
+            <select id="reqType" required>
+              <option value="Local Playtest Signup">Local Playtest Signup (South Jersey Table)</option>
+              <option value="Online Playtest / Discord">Online Playtest Interest</option>
+              <option value="Media / Creator Review Kit">Media / TikTok / YouTube Creator Kit Request</option>
+              <option value="Retail / Game Shop Inquiry">Game Shop / Retail Boxed Kit Inquiry</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>NAME OR SURVIVOR CALLSIGN</label>
+            <input type="text" id="reqName" placeholder="e.g., Alex / Ghost" required>
+          </div>
+
+          <div class="form-group">
+            <label>TIKTOK / DISCORD / EMAIL</label>
+            <input type="text" id="reqContact" placeholder="@handle or email@domain.com" required>
+          </div>
+
+          <div class="form-group">
+            <label>TOWN / AREA OR CHANNEL LINK</label>
+            <input type="text" id="reqLocation" placeholder="e.g., Blackwood / Deptford NJ or tiktok.com/@...">
+          </div>
+
+          <div class="form-group">
+            <label>TTRPG EXPERIENCE / AVAILABILITY</label>
+            <select id="reqExp">
+              <option value="First-Time TTRPG Player">First-Time TTRPG Player (Teach me!)</option>
+              <option value="Casual Tabletop Gamer">Casual Board/Card Gamer</option>
+              <option value="Veteran RPG Player / GM">Veteran TTRPG Player / GM</option>
+              <option value="Content Creator / Press">Content Creator / Press Reviewer</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>NOTES / PREFERRED DAYS OR MEDIA OUTLET</label>
+            <textarea id="reqNotes" placeholder="Weeknights, Sunday afternoons, or details about your channel/store..."></textarea>
+          </div>
+
+          <button type="submit" class="btn success" style="width:100%; justify-content:center;">TRANSMIT TO OVERSEER HQ</button>
+          <div id="formStatus" class="status-msg"></div>
+        </form>
+      </div>
     </div>
   </div>
 
-  <div class="hazard-tape" style="margin-top: 30px; margin-bottom: 0;"></div>
-  <a href="admin/admin.html">Site Management</a>
+  <footer>
+    SYS. SURVIVAL PROTOCOL // PUBLISHED BY TWO PART TRADING // STAY ALIVE
+  </footer>
 </div>
 
+<script>
+  const DEFAULT_GAS_URL = ""; // Optional: hardcode your deployed Apps Script /exec URL here
 
+  window.addEventListener('DOMContentLoaded', () => {
+    const saved = localStorage.getItem('sp_gas_url') || DEFAULT_GAS_URL;
+    if (saved) {
+      document.getElementById('gasUrl').value = saved;
+      document.getElementById('linkStatus').textContent = 'LINKED';
+    }
+  });
+
+  function saveGasUrl() {
+    const val = document.getElementById('gasUrl').value.trim();
+    localStorage.setItem('sp_gas_url', val);
+    document.getElementById('linkStatus').textContent = val ? 'SAVED ✓' : 'CLEARED';
+  }
+
+  function printDoc(url) {
+    const win = window.open(url, '_blank');
+    if (win) {
+      win.addEventListener('load', () => {
+        win.focus();
+        win.print();
+      });
+    }
+  }
+
+  async function submitIntake(e) {
+    e.preventDefault();
+    const gasUrl = (document.getElementById('gasUrl').value || localStorage.getItem('sp_gas_url') || DEFAULT_GAS_URL).trim();
+    const statusEl = document.getElementById('formStatus');
+
+    const formPayload = {
+      type: document.getElementById('reqType').value,
+      name: document.getElementById('reqName').value,
+      contact: document.getElementById('reqContact').value,
+      location: document.getElementById('reqLocation').value,
+      experience: document.getElementById('reqExp').value,
+      notes: document.getElementById('reqNotes').value
+    };
+
+    if (!gasUrl) {
+      statusEl.style.color = '#ef4444';
+      statusEl.textContent = 'ERROR: Paste your Google Apps Script Web App URL in the top bar first.';
+      return;
+    }
+
+    statusEl.style.color = '#60a5fa';
+    statusEl.textContent = 'TRANSMITTING PACKET...';
+
+    try {
+      await fetch(gasUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'submitIntake', form: formPayload })
+      });
+      statusEl.style.color = '#10b981';
+      statusEl.textContent = 'TRANSMISSION RECEIVED // LOGGED TO GOOGLE SHEETS.';
+      document.getElementById('intakeForm').reset();
+    } catch (err) {
+      statusEl.style.color = '#ef4444';
+      statusEl.textContent = 'TRANSMISSION FAILED: ' + err.message;
+    }
+  }
+</script>
 </body>
 </html>

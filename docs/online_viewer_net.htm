@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Survival Protocol // Alpha Playtest Quick-Start & Debrief</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&display=swap');
+
+  :root {
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #0f172a;
+    --paper: #ffffff;
+    --tint: #f1f5f9;
+    --blueprint: #0b3b8c;
+    --blueprint-light: #e0ebff;
+    --hazard: #991b1b;
+    --hazard-light: #fef2f2;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: #1e293b;
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    color: var(--ink);
+    line-height: 1.35;
+    padding: 20px 0;
+  }
+
+  .page {
+    width: 8.5in;
+    height: 11in;
+    background: var(--paper);
+    margin: 0 auto;
+    padding: 0.45in 0.5in;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow: hidden;
+  }
+
+  .sys-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 3px solid var(--line);
+    padding-bottom: 5px;
+    margin-bottom: 8px;
+  }
+
+  .sys-header .kicker {
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .sys-header h1 {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+
+  .badge {
+    background: var(--ink);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 4px 9px;
+    letter-spacing: 1px;
+  }
+
+  .section-bar {
+    background: var(--ink);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .section-bar.blue {
+    background: var(--blueprint);
+  }
+
+  .section-bar.red {
+    background: var(--hazard);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .box {
+    border: 1.5px solid var(--line);
+    padding: 6px 8px;
+    background: #fff;
+    font-size: 8.8px;
+  }
+
+  .box.tint {
+    background: var(--tint);
+  }
+
+  .box-title {
+    font-weight: 800;
+    font-size: 9.2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 2px;
+    margin-bottom: 4px;
+  }
+
+  ul {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  li {
+    margin-bottom: 3px;
+  }
+
+  li:last-child {
+    margin-bottom: 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5px;
+    margin-bottom: 6px;
+  }
+
+  th {
+    background: var(--ink);
+    color: #fff;
+    text-align: left;
+    padding: 3px 5px;
+    font-weight: 700;
+  }
+
+  td {
+    border: 1px solid var(--line);
+    padding: 3px 5px;
+  }
+
+  tr:nth-child(even) td {
+    background: var(--tint);
+  }
+
+  .divider {
+    border-top: 2px dashed var(--muted);
+    margin: 6px 0;
+    position: relative;
+    text-align: center;
+  }
+
+  .divider span {
+    background: #fff;
+    padding: 0 8px;
+    font-size: 8px;
+    font-weight: 800;
+    color: var(--muted);
+    position: relative;
+    top: -7px;
+    letter-spacing: 1px;
+  }
+
+  /* Debrief Form Styling */
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 8.8px;
+    font-weight: 700;
+    margin-bottom: 7px;
+  }
+
+  .meta-field {
+    border-bottom: 1px solid var(--line);
+    flex: 1;
+    padding-bottom: 2px;
+  }
+
+  .rating-table td {
+    padding: 4px 6px;
+    font-size: 8.6px;
+  }
+
+  .scale {
+    text-align: center;
+    font-weight: 800;
+    letter-spacing: 2px;
+    white-space: nowrap;
+  }
+
+  .q-block {
+    margin-bottom: 6px;
+    font-size: 8.8px;
+  }
+
+  .q-label {
+    font-weight: 800;
+    margin-bottom: 2px;
+  }
+
+  .write-line {
+    border-bottom: 1px dotted #64748b;
+    height: 15px;
+    margin-bottom: 2px;
+  }
+
+  .consent-box {
+    border: 1.5px solid var(--blueprint);
+    background: var(--blueprint-light);
+    padding: 5px 8px;
+    font-size: 8.3px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .sys-footer {
+    border-top: 2px solid var(--line);
+    padding-top: 4px;
+    margin-top: 4px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  @media print {
+    body {
+      background: none;
+      padding: 0;
+    }
+    .page {
+      margin: 0;
+      box-shadow: none;
+    }
+    @page {
+      size: letter portrait;
+      margin: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="page">
+    <!-- TOP HALF: PLAYER QUICK-START CHEAT SHEET -->
+    <div>
+      <div class="sys-header">
+        <div>
+          <div class="kicker">TWO PART TRADING // LIVE TABLETOP PLAYTEST</div>
+          <h1>SURVIVOR QUICK-START & DEBRIEF</h1>
+        </div>
+        <div class="badge">ALPHA TEST 1.0</div>
+      </div>
+
+      <div class="section-bar">PART 01 // SURVIVOR FIELD CHEAT SHEET (KEEP FACE-UP DURING PLAY)</div>
+
+      <div class="grid-2">
+        <div class="box tint">
+          <div class="box-title">1. THE 2D6 ENGINE & TARGET NUMBERS</div>
+          <ul>
+            <li>• <strong>Roll:</strong> <code>2d6 + Stat</code> (Brains, Strength, or Reputation).</li>
+            <li>• <strong>Target Numbers:</strong> <strong>7</strong> Easy  |  <strong>9</strong> Normal  |  <strong>11</strong> Hard.</li>
+            <li>• <strong>Advantage / Disadvantage:</strong> Roll <code>3d6</code>, keep highest 2 / lowest 2.</li>
+            <li>• <strong>Double 6s:</strong> Auto-Crit (<strong>2x Base Weapon Damage</strong>).</li>
+            <li>• <strong>Double 1s:</strong> Snake Eyes (Auto-Fail + GM Complication).</li>
+          </ul>
+        </div>
+
+        <div class="box tint">
+          <div class="box-title">2. COMBAT & THE 2-ACTION ECONOMY</div>
+          <ul>
+            <li>• <strong>Initiative:</strong> Survivors <code>2d6 + Brains</code> vs. Horde <code>2d6</code>.</li>
+            <li>• <strong>2 Actions / Turn:</strong> Move, Attack, Reload, Heal, Grab from Pack, or Hand Item = 1 Action each. (Talking & Rig items = 0).</li>
+            <li>• <strong>Flat Damage:</strong> Light Melee <strong>1</strong> | Heavy Melee <strong>2</strong> | Sidearm <strong>2</strong> | Long Gun <strong>3</strong>.</li>
+            <li>• <strong>0 Health = Coma:</strong> 3 rounds to receive a Medical Action or die permanently (adopt a Haven NPC).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <table>
+            <thead>
+              <tr>
+                <th>NOISE / ACTION</th>
+                <th style="text-align:right;">DECIBEL GAUGE</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Silent Melee Kill</td><td style="text-align:right;"><strong>0 Ticks</strong></td></tr>
+              <tr><td>Failed Stealth / Suppressed Shot</td><td style="text-align:right;"><strong>+1 Tick</strong></td></tr>
+              <tr><td>Kick Door / Smash Glass</td><td style="text-align:right;"><strong>+2 Ticks</strong></td></tr>
+              <tr><td>Unsuppressed Handgun</td><td style="text-align:right;"><strong>+3 Ticks</strong></td></tr>
+              <tr><td>Shotgun / Explosive / Crash</td><td style="text-align:right; color:#991b1b;"><strong>INSTANT FILL (6)</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box">
+          <div class="box-title">3. SCAVENGING, INVENTORY & CONDITION</div>
+          <ul>
+            <li>• <strong>Scavenge:</strong> Roll <code>2d6 + Brains</code> to pull broad <strong>Item Tags</strong> (<code>[MEDICAL]</code>, <code>[HARDWARE]</code>, <code>[FOOD]</code>, <code>[AUTO]</code>).</li>
+            <li>• <strong>Tetris Grid:</strong> If it doesn't fit in your Rig or Pack, leave it.</li>
+            <li>• <strong>Condition Critical:</strong> Each empty bar (Health, Stamina, or Food) gives a cumulative <strong>-1 to ALL rolls</strong>.</li>
+            <li>• <strong>6 Decibel Ticks = Horde Ambush:</strong> Immediate Walker spawn!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIVIDER -->
+    <div class="divider"><span>COMPLETE AFTER SESSION // HAND TO OVERSEER</span></div>
+
+    <!-- BOTTOM HALF: PLAYTESTER FEEDBACK DEBRIEF -->
+    <div>
+      <div class="section-bar red">PART 02 // POST-SESSION PLAYTESTER DEBRIEF</div>
+
+      <div class="meta-row">
+        <div class="meta-field">CALLSIGN / NAME:</div>
+        <div class="meta-field">OCCUPATION PLAYED:</div>
+        <div class="meta-field" style="max-width: 1.9in;">SURVIVED?  [ ] YES  [ ] NO</div>
+      </div>
+
+      <table class="rating-table">
+        <thead>
+          <tr>
+            <th>MECHANIC / SYSTEM CHECK</th>
+            <th style="text-align:center; width: 2.1in;">RATING (1 = ROUGH, 5 = GREAT)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Combat Pacing & 2-Action Economy</strong> (Fast, tense, easy to track?)</td>
+            <td class="scale">[ 1 ]  [ 2 ]  [ 3 ]  [ 4 ]  [ 5 ]</td>
+          </tr>
+          <tr>
+            <td><strong>The Decibel Gauge & Stealth</strong> (Did noise tension drive decisions?)</td>
+            <td class="scale">[ 1 ]  [ 2 ]  [ 3 ]  [ 4 ]  [ 5 ]</td>
+          </tr>
+          <tr>
+            <td><strong>Loadout Grid & Crafting Tags</strong> (Was inventory Tetris fun vs. tedious?)</td>
+            <td class="scale">[ 1 ]  [ 2 ]  [ 3 ]  [ 4 ]  [ 5 ]</td>
+          </tr>
+          <tr>
+            <td><strong>Survivor's Journal Layout</strong> (Easy to find stats, bubbles, and gear?)</td>
+            <td class="scale">[ 1 ]  [ 2 ]  [ 3 ]  [ 4 ]  [ 5 ]</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="q-block">
+        <div class="q-label">1. WHERE DID THE GAME SLOW DOWN OR FEEL CONFUSING? (Rules, cards, or sheet layout)</div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">2. FAVORITE MOMENT OR BLUEPRINT ITEM FROM TODAY'S RUN?</div>
+        <div class="write-line"></div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">3. IF THIS WERE A BOXED KIT ON A STORE SHELF, WHAT WOULD MAKE IT A MUST-BUY?</div>
+        <div class="write-line"></div>
+      </div>
+
+      <div class="consent-box">
+        <div>
+          <strong>FUTURE PLAYTESTS & LAUNCH UPDATES (OPTIONAL):</strong><br>
+          TikTok / Discord / Email: ____________________________________________
+        </div>
+        <div style="text-align:right; font-weight:700;">
+          [ ] OK to credit me as<br>an Alpha Playtester!
+        </div>
+      </div>
+    </div>
+
+    <div class="sys-footer">
+      <span>SYS. SURVIVAL PROTOCOL // TWO PART TRADING</span>
+      <span>THANK YOU FOR TESTING // STAY ALIVE</span>
+    </div>
+  </div>
+
+</body>
+</html>
